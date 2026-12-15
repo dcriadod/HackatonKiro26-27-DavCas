@@ -8,7 +8,7 @@ Presupuesto orientativo: preparación 20 min, dominio 45 min, páginas 65 min, c
 
 ## Tasks
 
-- [ ] 1. Preparar la base del proyecto
+- [x] 1. Preparar la base del proyecto
   - Crear la estructura de carpetas `src/paginas`, `src/modulos`, `src/ui`, `src/estilos`, `data`, `images`, `docs` y `pruebas`.
   - Actualizar `requirements.md`: añadir el domicilio de la entidad a R1.
   - Crear `src/estilos/base.css` con variables de paleta, tipografía en `rem`, `:focus-visible`, `.sr-only`, `.skip-link`, layout mobile-first y `prefers-reduced-motion`.
@@ -16,12 +16,12 @@ Presupuesto orientativo: preparación 20 min, dominio 45 min, páginas 65 min, c
   - Crear versiones mínimas de `src/paginas/panel.html`, `src/paginas/aviso-legal.html` y `src/paginas/politica-privacidad.html` con la plantilla común (un `h1` y un texto breve), para que los enlaces de cabecera y pie no estén rotos. La tarea 11 completa su contenido.
   - Requisitos: R6.5, R6.6, R7.1, R7.2, R7.3, R7.6, R7.7. Diseño: Architecture (estructura de carpetas, páginas y flujo), Components and Interfaces (cumplimiento de los steering) y Overview (paleta y contraste).
 
-- [ ] 2. Crear los módulos base del dominio
-  - [ ] 2.1 `src/modulos/almacenamiento.js`: lectura y escritura de la clave `huellaSolidaria.v1`, carga inicial desde `data/donaciones.json` con `new URL(..., import.meta.url)`, generación de identificadores, aviso si `localStorage` no está disponible o los datos están corruptos.
+- [x] 2. Crear los módulos base del dominio
+  - [x] 2.1 `src/modulos/almacenamiento.js`: lectura y escritura de la clave `huellaSolidaria.v1`, carga inicial desde `data/donaciones.json` con `new URL(..., import.meta.url)`, generación de identificadores, aviso si `localStorage` no está disponible o los datos están corruptos.
     - Requisitos: R3.10, R3.11, R7.9, R7.10.
-  - [ ] 2.2 `src/modulos/formato.js`: importe en euros (`1.250,50 €`) y fecha en español.
+  - [x] 2.2 `src/modulos/formato.js`: importe en euros (`1.250,50 €`) y fecha en español.
     - Requisitos: R3.9.
-  - [ ] 2.3 `data/donaciones.json`: 3 a 5 donantes y unas 8 donaciones ficticias, con NIF inventados con letra de control válida y la entidad ficticia con domicilio.
+  - [x] 2.3 `data/donaciones.json`: 3 a 5 donantes y unas 8 donaciones ficticias, con NIF inventados con letra de control válida y la entidad ficticia con domicilio.
     - Requisitos: R3.10, R7.8.
 
 - [ ] 3. Validación de NIF, NIE y CIF

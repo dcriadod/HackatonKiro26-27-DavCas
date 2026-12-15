@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "entidad": {
+    "denominacion": "Asociación Huella Solidaria Ficticia",
+    "nif": "G50123454",
+    "domicilio": "Calle Ejemplo 12, 50001 Zaragoza",
+    "acogidaLey49": true
+  },
+  "donantes": [
+    {
+      "id": "don-1",
+      "nombre": "Lucía Martínez Gómez",
+      "nif": "12345678Z",
+      "domicilioFiscal": "Calle Falsa 1, 3ºA, 50003 Zaragoza",
+      "consentimiento": { "aceptado": true, "fechaHora": "2025-01-15T10:30:00.000Z", "versionPolitica": "v1.0" }
+    },
+    {
+      "id": "don-2",
+      "nombre": "Carlos Ruiz Pérez",
+      "nif": "23456789D",
+      "domicilioFiscal": "Avenida Inventada 45, 50008 Zaragoza",
+      "consentimiento": { "aceptado": true, "fechaHora": "2025-02-03T17:05:00.000Z", "versionPolitica": "v1.0" }
+    },
+    {
+      "id": "don-3",
+      "nombre": "Ferretería Ejemplo S.L.",
+      "nif": "B50987650",
+      "domicilioFiscal": "Polígono Ficticio, nave 7, 50197 Zaragoza",
+      "consentimiento": { "aceptado": true, "fechaHora": "2025-03-10T09:00:00.000Z", "versionPolitica": "v1.0" }
+    },
+    {
+      "id": "don-4",
+      "nombre": "Yusuf Demir",
+      "nif": "X1234567L",
+      "domicilioFiscal": "Plaza Imaginaria 8, 50005 Zaragoza",
+      "consentimiento": { "aceptado": true, "fechaHora": "2025-03-22T12:45:00.000Z", "versionPolitica": "v1.0" }
+    }
+  ],
+  "donaciones": [
+    { "id": "dna-1", "donanteId": "don-1", "fecha": "2025-01-15", "importe": 50, "formaPago": "transferencia" },
+    { "id": "dna-2", "donanteId": "don-1", "fecha": "2025-04-02", "importe": 25.5, "formaPago": "bizum" },
+    { "id": "dna-3", "donanteId": "don-2", "fecha": "2025-02-03", "importe": 100, "formaPago": "tarjeta" },
+    { "id": "dna-4", "donanteId": "don-2", "fecha": "2025-06-18", "importe": 40.25, "formaPago": "transferencia" },
+    { "id": "dna-5", "donanteId": "don-3", "fecha": "2025-03-10", "importe": 500, "formaPago": "transferencia" },
+    { "id": "dna-6", "donanteId": "don-3", "fecha": "2025-09-12", "importe": 250, "formaPago": "tarjeta" },
+    { "id": "dna-7", "donanteId": "don-4", "fecha": "2025-03-22", "importe": 15, "formaPago": "efectivo" },
+    { "id": "dna-8", "donanteId": "don-4", "fecha": "2025-05-30", "importe": 30, "formaPago": "bizum" }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Preparar la base del proyecto": [
+      {
+        "executionId": "923f123d-cb74-4aaf-97bb-129a310fdf7a",
+        "chatSessionId": "sess_0620b39a-8769-42ba-89b3-84a019e3bb4b",
+        "timestamp": 1797326223771
+      },
+      {
+        "executionId": "923f123d-cb74-4aaf-97bb-129a310fdf7a",
+        "chatSessionId": "sess_0620b39a-8769-42ba-89b3-84a019e3bb4b",
+        "timestamp": 1797326273779
+      }
+    ],
+    "2.1 `src/modulos/almacenamiento.js`: lectura y escritura de la clave `huellaSolidaria.v1`, carga inicial desde `data/donaciones.json` con `new URL(..., import.meta.url)`, generación de identificadores, aviso si `localStorage` no está disponible o los datos están corruptos.": [
+      {
+        "executionId": "923f123d-cb74-4aaf-97bb-129a310fdf7a",
+        "chatSessionId": "sess_0620b39a-8769-42ba-89b3-84a019e3bb4b",
+        "timestamp": 1797326280745
+      },
+      {
+        "executionId": "923f123d-cb74-4aaf-97bb-129a310fdf7a",
+        "chatSessionId": "sess_0620b39a-8769-42ba-89b3-84a019e3bb4b",
+        "timestamp": 1797326330273
+      }
+    ],
+    "2.2 `src/modulos/formato.js`: importe en euros (`1.250,50 €`) y fecha en español.": [
+      {
+        "executionId": "923f123d-cb74-4aaf-97bb-129a310fdf7a",
+        "chatSessionId": "sess_0620b39a-8769-42ba-89b3-84a019e3bb4b",
+        "timestamp": 1797326283207
+      },
+      {
+        "executionId": "923f123d-cb74-4aaf-97bb-129a310fdf7a",
+        "chatSessionId": "sess_0620b39a-8769-42ba-89b3-84a019e3bb4b",
+        "timestamp": 1797326331114
+      }
+    ],
+    "2.3 `data/donaciones.json`: 3 a 5 donantes y unas 8 donaciones ficticias, con NIF inventados con letra de control válida y la entidad ficticia con domicilio.": [
+      {
+        "executionId": "923f123d-cb74-4aaf-97bb-129a310fdf7a",
+        "chatSessionId": "sess_0620b39a-8769-42ba-89b3-84a019e3bb4b",
+        "timestamp": 1797326286813
+      },
+      {
+        "executionId": "923f123d-cb74-4aaf-97bb-129a310fdf7a",
+        "chatSessionId": "sess_0620b39a-8769-42ba-89b3-84a019e3bb4b",
+        "timestamp": 1797326331850
+      }
+    ],
+    "2. Crear los módulos base del dominio": [
+      {
+        "executionId": "923f123d-cb74-4aaf-97bb-129a310fdf7a",
+        "chatSessionId": "sess_0620b39a-8769-42ba-89b3-84a019e3bb4b",
+        "timestamp": 1797326331902
+      }
+    ]
+  }
+}

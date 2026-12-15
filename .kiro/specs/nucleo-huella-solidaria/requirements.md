@@ -40,15 +40,16 @@ Certificado anual, generación de PDF, donaciones periódicas, simulador de IRPF
 
 ### Requirement 1: Ficha de la entidad
 
-**User Story:** Como persona gestora de la ONG, quiero registrar la denominación, el NIF y la acogida al régimen de la Ley 49/2002, para que aparezcan en los certificados.
+**User Story:** Como persona gestora de la ONG, quiero registrar la denominación, el NIF, el domicilio y la acogida al régimen de la Ley 49/2002, para que aparezcan en los certificados.
 
 #### Acceptance Criteria
-1. WHEN la persona gestora abre la ficha de la entidad por primera vez THEN el sistema SHALL mostrar los datos de la entidad ficticia cargados por defecto (denominación, NIF y acogida al régimen).
-2. WHEN la persona gestora guarda la ficha con denominación y NIF válidos THEN el sistema SHALL almacenarlos en `localStorage` y confirmar el guardado con un mensaje de texto.
+1. WHEN la persona gestora abre la ficha de la entidad por primera vez THEN el sistema SHALL mostrar los datos de la entidad ficticia cargados por defecto (denominación, NIF, domicilio y acogida al régimen).
+2. WHEN la persona gestora guarda la ficha con denominación, NIF y domicilio válidos THEN el sistema SHALL almacenarlos en `localStorage` y confirmar el guardado con un mensaje de texto.
 3. IF la denominación está vacía THEN el sistema SHALL mostrar un error de texto vinculado al campo y no guardar.
 4. IF el NIF de la entidad no tiene formato válido de CIF THEN el sistema SHALL mostrar un error de texto vinculado al campo y no guardar.
 5. WHEN la persona gestora marca la casilla «Entidad acogida al régimen de la Ley 49/2002» THEN el sistema SHALL guardar ese valor y permitir emitir certificados.
 6. IF la entidad no está acogida al régimen THEN el sistema SHALL impedir emitir certificados e indicar el motivo en texto.
+7. IF el domicilio de la entidad está vacío THEN el sistema SHALL mostrar un error de texto vinculado al campo y no guardar.
 
 ### Requirement 2: Alta de donantes
 

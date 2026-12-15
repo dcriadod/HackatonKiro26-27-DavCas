@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listado de donaciones · Huella Solidaria</title>
+  <link rel="stylesheet" href="../estilos/base.css">
+  <link rel="stylesheet" href="../estilos/componentes.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <p class="marca">Huella Solidaria</p>
+    <nav class="nav-principal" aria-label="Principal">
+      <ul>
+        <li><a href="../../index.html">Inicio</a></li>
+        <li><a href="panel.html">Panel de gestión</a></li>
+        <li><a href="entidad.html">Entidad</a></li>
+        <li><a href="donaciones.html" aria-current="page">Listado de donaciones</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido-principal">
+    <h1>Listado de donaciones</h1>
+    <p>Ordenadas de la más reciente a la más antigua. El NIF solo muestra sus tres últimos caracteres. Todos los datos de ejemplo son ficticios.</p>
+
+    <div id="avisos" role="status"></div>
+    <div id="tabla-donaciones"></div>
+
+    <p><a href="donacion-alta.html">Registrar una donación</a></p>
+    <p><a href="panel.html">Volver al panel de gestión</a></p>
+  </main>
+
+  <footer class="pie">
+    <ul>
+      <li><a href="aviso-legal.html">Aviso legal</a></li>
+      <li><a href="politica-privacidad.html">Política de privacidad</a></li>
+    </ul>
+    <p>Texto orientativo, revisar con asesoría jurídica.</p>
+  </footer>
+
+  <script type="module" src="../ui/pagina-comun.js"></script>
+  <script type="module" src="donaciones-pagina.js"></script>
+</body>
+</html>

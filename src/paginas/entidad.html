@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ficha de la entidad · Huella Solidaria</title>
+  <link rel="stylesheet" href="../estilos/base.css">
+  <link rel="stylesheet" href="../estilos/componentes.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <p class="marca">Huella Solidaria</p>
+    <nav class="nav-principal" aria-label="Principal">
+      <ul>
+        <li><a href="../../index.html">Inicio</a></li>
+        <li><a href="panel.html">Panel de gestión</a></li>
+        <li><a href="entidad.html" aria-current="page">Entidad</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido-principal">
+    <h1>Ficha de la entidad</h1>
+    <p>Estos datos aparecen en los certificados de donación. Todos los datos de ejemplo son ficticios.</p>
+
+    <div id="avisos" role="status"></div>
+
+    <form id="formulario-entidad" class="formulario" novalidate>
+      <div class="campo">
+        <label for="denominacion">Denominación</label>
+        <input type="text" id="denominacion" name="denominacion" autocomplete="organization" required>
+      </div>
+
+      <div class="campo">
+        <label for="nif">NIF (CIF) de la entidad</label>
+        <input type="text" id="nif" name="nif" aria-describedby="nif-ayuda" autocomplete="off" required>
+        <p id="nif-ayuda" class="ayuda">Ejemplo de formato: G12345674.</p>
+      </div>
+
+      <div class="campo">
+        <label for="domicilio">Domicilio</label>
+        <input type="text" id="domicilio" name="domicilio" autocomplete="street-address" required>
+      </div>
+
+      <div class="campo-casilla">
+        <input type="checkbox" id="acogidaLey49" name="acogidaLey49">
+        <label for="acogidaLey49">Entidad acogida al régimen de la Ley 49/2002</label>
+      </div>
+
+      <div class="acciones">
+        <button type="submit" class="boton">Guardar ficha</button>
+      </div>
+    </form>
+
+    <p id="resultado" role="status"></p>
+  </main>
+
+  <footer class="pie">
+    <ul>
+      <li><a href="aviso-legal.html">Aviso legal</a></li>
+      <li><a href="politica-privacidad.html">Política de privacidad</a></li>
+    </ul>
+    <p>Texto orientativo, revisar con asesoría jurídica.</p>
+  </footer>
+
+  <script type="module" src="../ui/pagina-comun.js"></script>
+  <script type="module" src="entidad-pagina.js"></script>
+</body>
+</html>

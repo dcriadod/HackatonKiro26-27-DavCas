@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Revisión de accesibilidad HTML al guardar",
+      "trigger": "PostFileSave",
+      "description": "Al guardar un HTML en src/ o index.html, revisa criterios básicos de accesibilidad e informa en español sin modificar el fichero.",
+      "matcher": "(^|[\\\\/])src[\\\\/].*\\.html$|(^|[\\\\/])index\\.html$",
+      "action": {
+        "type": "agent",
+        "prompt": "Se ha guardado un fichero HTML (src/**/*.html o index.html). Léelo y revisa estos criterios de accesibilidad (steering accesibilidad-responsive.md):\n1. `<html lang=\"es\">`.\n2. Un único `<h1>` y encabezados en orden, sin saltar niveles (h1 → h2 → h3).\n3. Cada campo de formulario (input, select, textarea) tiene un `<label>` asociado (for/id o envolvente).\n4. Cada `<img>` tiene `alt` (descriptivo, o vacío si es decorativa).\nResponde en español con una lista breve: cumple o falta cada punto, con la línea aproximada de cada fallo. NO modifiques el fichero salvo que el usuario lo pida expresamente. Si todo cumple, indícalo en una línea."
+      }
+    }
+  ]
+}

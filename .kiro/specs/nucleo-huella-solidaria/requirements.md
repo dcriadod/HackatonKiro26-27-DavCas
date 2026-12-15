@@ -143,3 +143,13 @@ Certificado anual, generación de PDF, donaciones periódicas, simulador de IRPF
 8. WHEN se almacenan datos THEN el sistema SHALL guardar solo los campos necesarios y SHALL NOT incluir claves ni datos personales reales.
 9. WHEN se vuelve a abrir la aplicación THEN el sistema SHALL conservar los datos guardados en `localStorage`.
 10. IF `localStorage` no está disponible THEN el sistema SHALL mostrar un aviso en texto y no perder la sesión actual.
+
+### Requirement 8: Exportar y eliminar un donante (mejora M1)
+
+**User Story:** Como persona gestora, quiero exportar o eliminar los datos de un donante, para atender sus derechos de portabilidad (art. 20 RGPD) y supresión (art. 17 RGPD).
+
+#### Acceptance Criteria
+1. WHEN la persona gestora pulsa «Exportar datos» de un donante THEN el sistema SHALL descargar un JSON con sus datos y sus donaciones.
+2. WHEN pulsa «Eliminar» THEN el sistema SHALL pedir confirmación indicando cuántas donaciones se borrarán.
+3. WHEN confirma THEN el sistema SHALL eliminar el donante y sus donaciones y mostrar confirmación en texto.
+4. WHEN cancela o pulsa Escape THEN el sistema SHALL no modificar ningún dato y devolver el foco al botón de origen.

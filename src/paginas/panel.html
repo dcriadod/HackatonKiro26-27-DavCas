@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Panel de gestión · Huella Solidaria</title>
   <link rel="stylesheet" href="../estilos/base.css">
+  <link rel="stylesheet" href="../estilos/componentes.css">
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
@@ -15,13 +16,37 @@
       <ul>
         <li><a href="../../index.html">Inicio</a></li>
         <li><a href="panel.html" aria-current="page">Panel de gestión</a></li>
+        <li><a href="entidad.html">Entidad</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="contenido-principal">
     <h1>Panel de gestión</h1>
-    <p>Desde aquí se gestionarán la ficha de la entidad, los donantes y las donaciones.</p>
+    <p>Flujo habitual: revisar la entidad, dar de alta al donante, registrar su donación y emitir el certificado desde el listado de donaciones.</p>
+
+    <section aria-labelledby="titulo-entidad">
+      <h2 id="titulo-entidad">Entidad</h2>
+      <ul>
+        <li><a href="entidad.html">Ficha de la entidad</a>: denominación, NIF, domicilio y acogida a la Ley 49/2002.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="titulo-donantes">
+      <h2 id="titulo-donantes">Donantes</h2>
+      <ul>
+        <li><a href="donante-alta.html">Alta de donantes</a>: registrar un nuevo donante.</li>
+        <li><a href="donantes.html">Listado de donantes</a>: consultar los donantes registrados.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="titulo-donaciones">
+      <h2 id="titulo-donaciones">Donaciones y certificados</h2>
+      <ul>
+        <li><a href="donacion-alta.html">Registro de donaciones</a>: anotar una donación en dinero.</li>
+        <li><a href="donaciones.html">Listado de donaciones</a>: consultar donaciones y ver su certificado.</li>
+      </ul>
+    </section>
   </main>
 
   <footer class="pie">
@@ -31,5 +56,7 @@
     </ul>
     <p>Texto orientativo, revisar con asesoría jurídica.</p>
   </footer>
+
+  <script type="module" src="../ui/pagina-comun.js"></script>
 </body>
 </html>

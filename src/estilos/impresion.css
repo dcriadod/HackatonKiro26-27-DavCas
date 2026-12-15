@@ -1,0 +1,72 @@
+/* Impresión del certificado: A4, blanco y negro, sin elementos de interfaz. */
+
+/* Pantalla: aspecto de documento */
+.certificado {
+  max-width: 44rem;
+  padding: 1.5rem;
+  background: var(--blanco);
+  color: var(--texto);
+  border: 2px solid var(--verde-oscuro);
+  border-radius: 0.25rem;
+}
+.certificado h2 { margin-top: 0; }
+.certificado dl { margin: 0 0 1rem; }
+.certificado dt { font-weight: 700; }
+.certificado dd { margin: 0 0 0.5rem; }
+.certificado .aviso-orientativo { font-style: italic; margin-bottom: 0; }
+
+@page {
+  size: A4;
+  margin: 2cm;
+}
+
+@media print {
+  .skip-link,
+  .cabecera,
+  .nav-principal,
+  .pie,
+  .boton,
+  .acciones,
+  .no-imprimir,
+  #avisos,
+  button {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    min-height: 0;
+    display: block;
+    font-size: 12pt;
+  }
+
+  main {
+    max-width: none;
+    padding: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  a {
+    color: #000 !important;
+  }
+
+  .certificado {
+    background: #fff !important;
+    color: #000 !important;
+    border: 1px solid #000;
+    max-width: none;
+    padding: 0.5cm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .certificado * {
+    color: #000 !important;
+    background: transparent !important;
+    break-inside: avoid;
+  }
+}

@@ -8,29 +8,41 @@
   <link rel="stylesheet" href="src/estilos/componentes.css">
 </head>
 <body>
-  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
 
-  <header>
-    <p class="nombre-app">Huella Solidaria</p>
-    <nav aria-label="Navegación principal">
-      <a href="index.html" aria-current="page">Inicio</a>
-      <a href="src/paginas/panel.html">Panel de gestión</a>
+  <header class="cabecera">
+    <p class="marca">Huella Solidaria</p>
+    <nav class="nav-principal" aria-label="Principal">
+      <ul>
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="src/paginas/panel.html">Panel de gestión</a></li>
+        <li><a href="src/paginas/entidad.html">Entidad</a></li>
+      </ul>
     </nav>
   </header>
 
   <main id="contenido-principal">
+    <img src="images/logo.svg" width="96" height="96" alt="Logotipo de Huella Solidaria: huella de una pata sobre círculo verde">
     <h1>Huella Solidaria</h1>
     <p>
-      Entidad ficticia de protección animal de Zaragoza. Esta aplicación es un
+      Entidad ficticia de protección animal con sede en Zaragoza. Esta aplicación es un
       prototipo para registrar donaciones en dinero y emitir certificados de donación.
     </p>
+
+    <section aria-labelledby="titulo-mision">
+      <h2 id="titulo-mision">Nuestra misión</h2>
+      <p>
+        Rescatamos animales abandonados en Zaragoza y su entorno, los cuidamos hasta que
+        se recuperan y buscamos un hogar responsable para cada uno. Las donaciones financian
+        la alimentación, la atención veterinaria y el rescate.
+      </p>
+    </section>
 
     <section aria-labelledby="titulo-a-quien-ayuda">
       <h2 id="titulo-a-quien-ayuda">A quién ayuda</h2>
       <p>
         Huella Solidaria ayuda a las protectoras de animales pequeñas y a las
-        personas que las apoyan con una donación. Las donaciones financian la
-        alimentación, la atención veterinaria y el rescate de animales abandonados.
+        personas que las apoyan con una donación.
       </p>
 
       <h3>A la protectora</h3>
@@ -60,14 +72,12 @@
     </section>
   </main>
 
-  <footer>
-    <nav aria-label="Enlaces legales">
-      <a href="src/paginas/aviso-legal.html">Aviso legal</a>
-      <a href="src/paginas/politica-privacidad.html">Política de privacidad</a>
-    </nav>
-    <p class="aviso-orientativo">
-      Texto orientativo, revisar con asesoría jurídica. Entidad y datos ficticios.
-    </p>
+  <footer class="pie">
+    <ul>
+      <li><a href="src/paginas/aviso-legal.html">Aviso legal</a></li>
+      <li><a href="src/paginas/politica-privacidad.html">Política de privacidad</a></li>
+    </ul>
+    <p>Texto orientativo, revisar con asesoría jurídica. Entidad y datos ficticios.</p>
   </footer>
 </body>
 </html>

@@ -142,6 +142,319 @@
         "chatSessionId": "sess_9f2a09f1-fd3f-4b89-b4fd-afb40a56f24e",
         "timestamp": 1797327807241
       }
+    ],
+    "4. Utilidades de interfaz accesibles": [
+      {
+        "executionId": "b5497c5e-5342-4794-bad4-b4d2d57cb7ca",
+        "chatSessionId": "sess_0851881e-b666-4949-80b7-27b41c7b5f2f",
+        "timestamp": 1797327907141
+      },
+      {
+        "executionId": "b5497c5e-5342-4794-bad4-b4d2d57cb7ca",
+        "chatSessionId": "sess_0851881e-b666-4949-80b7-27b41c7b5f2f",
+        "timestamp": 1797327967241
+      }
+    ],
+    "4.1 `src/ui/errores.js`: mostrar errores en texto, `aria-describedby`, `aria-invalid`, conservar valores y llevar el foco al primer campo con error.": [
+      {
+        "executionId": "625d0529-af8a-4aa7-9208-1859fbb675c9",
+        "chatSessionId": "sess_69859b86-698f-4d28-9ba7-bc6dd61fa216",
+        "timestamp": 1797327988129
+      },
+      {
+        "executionId": "625d0529-af8a-4aa7-9208-1859fbb675c9",
+        "chatSessionId": "sess_69859b86-698f-4d28-9ba7-bc6dd61fa216",
+        "timestamp": 1797328005915
+      }
+    ],
+    "4.2 `src/ui/tablas.js`: tabla con `<caption>`, `<th scope=\"col\">`, contenedor con scroll interno y mensaje de tabla vacía.": [
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328036294
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328042230
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328061968
+      }
+    ],
+    "4.3 `src/ui/pagina-comun.js`: solo marca el enlace activo con `aria-current=\"page\"`.": [
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328036426
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328043813
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328062736
+      }
+    ],
+    "4.4 `src/estilos/componentes.css`: formularios, botones de al menos 44×44 px, tablas y mensajes.": [
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328036515
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328045876
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328063308
+      }
+    ],
+    "5. Ficha de la entidad": [
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328036628
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328067643
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328160108
+      }
+    ],
+    "6. Hook de revisión al guardar": [
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328036740
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328164191
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328222178
+      }
+    ],
+    "7. Alta de donantes": [
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328036816
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328166453
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328222852
+      }
+    ],
+    "8. Registro de donaciones": [
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328036911
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328226762
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328286863
+      }
+    ],
+    "9. Listados de donantes y donaciones": [
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328037008
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328290991
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328331520
+      }
+    ],
+    "10. Certificado imprimible": [
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328037085
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328336857
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328411816
+      }
+    ],
+    "11. Páginas de presentación, panel y legales": [
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328037201
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328416470
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328502985
+      }
+    ],
+    "12. Comprobación de rutas y enlaces": [
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328037329
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328509216
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328638217
+      }
+    ],
+    "13. Skill de revisión del artículo 24": [
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328037444
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328419735
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328504863
+      }
+    ],
+    "14. Pruebas de dominio": [
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328037578
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328422161
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328504081
+      }
+    ],
+    "15. README con listas de comprobación": [
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328037694
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328643031
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328683131
+      }
+    ],
+    "16. Revisión final con las listas de comprobación": [
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328037815
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328688349
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328823520
+      }
+    ],
+    "17. Pitch en `docs/pitch.md`": [
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328037941
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328827298
+      },
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328888131
+      }
+    ],
+    "18. (opcional) Mejora M1: exportar y eliminar donante": [
+      {
+        "executionId": "ac5be8a6-cee6-42f7-8fec-51f714979f36",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328038041
+      },
+      {
+        "executionId": "07ccb1ff-7db8-40c8-b874-d8560703f64d",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797328948908
+      },
+      {
+        "executionId": "07ccb1ff-7db8-40c8-b874-d8560703f64d",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797329020950
+      }
     ]
   }
 }

@@ -1,0 +1,172 @@
+/* Componentes: formularios, botones, tablas y mensajes.
+   Usa las variables de base.css. El naranja nunca se usa como color de texto. */
+
+:root {
+  --error-texto: #8A1C1C;   /* Rojo oscuro, contraste > 7:1 sobre crema y blanco */
+  --error-fondo: #FDECEC;
+  --borde-campo: #5B5B5B;   /* Contraste >= 3:1 para componentes de interfaz */
+}
+
+/* Formularios */
+.formulario { display: grid; gap: 1rem; max-width: 36rem; }
+
+.campo { display: grid; gap: 0.25rem; }
+
+.campo label { font-weight: 700; }
+
+.campo .ayuda { margin: 0; font-size: 0.9375rem; }
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  min-height: var(--objetivo-minimo);
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--texto);
+  background: var(--blanco);
+  border: 2px solid var(--borde-campo);
+  border-radius: 0.25rem;
+}
+
+/* Casillas: etiqueta y control con área táctil suficiente */
+.campo-casilla {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: var(--objetivo-minimo);
+}
+.campo-casilla input[type="checkbox"] {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0.625rem 0 0;
+  accent-color: var(--verde-oscuro);
+}
+.campo-casilla label { font-weight: 400; padding: 0.5rem 0; }
+
+/* Campo con error: borde grueso y texto, no solo color */
+[aria-invalid="true"] {
+  border-color: var(--error-texto);
+  border-width: 3px;
+}
+
+/* Botones y enlaces de acción */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--objetivo-minimo);
+  min-width: var(--objetivo-minimo);
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  color: var(--blanco);
+  background: var(--verde-oscuro);
+  border: 2px solid var(--verde-oscuro);
+  border-radius: 0.25rem;
+}
+.boton:hover { background: #163829; border-color: #163829; }
+
+/* Acento: fondo naranja con texto oscuro encima */
+.boton-acento {
+  color: var(--texto);
+  background: var(--naranja-suave);
+  border-color: var(--naranja-suave);
+}
+.boton-acento:hover { background: #E8913A; border-color: #E8913A; }
+
+/* Secundario: borde verde, texto verde oscuro sobre blanco */
+.boton-secundario {
+  color: var(--verde-oscuro);
+  background: var(--blanco);
+}
+.boton-secundario:hover { background: var(--crema); }
+
+.boton:disabled,
+.boton[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
+
+.acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* Enlaces de acción (enlaces sueltos en un párrafo y enlaces dentro de tablas): área mínima 44×44 px */
+main p > a:only-child,
+.tabla-scroll td a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--objetivo-minimo);
+  min-width: var(--objetivo-minimo);
+}
+
+/* Tablas: el scroll horizontal queda dentro del contenedor, no en la página */
+.tabla-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0 0 1rem;
+  background: var(--blanco);
+  border: 1px solid var(--borde-campo);
+}
+.tabla-scroll table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+}
+.tabla-scroll caption {
+  padding: 0.75rem;
+  text-align: left;
+  font-weight: 700;
+  color: var(--verde-oscuro);
+}
+.tabla-scroll th,
+.tabla-scroll td {
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid #C9C2B0;
+}
+.tabla-scroll thead th {
+  color: var(--blanco);
+  background: var(--verde-oscuro);
+  border-bottom: 4px solid var(--naranja-suave);
+}
+.tabla-scroll tbody tr:nth-child(even) { background: var(--crema); }
+
+/* Mensajes: llevan siempre texto; el color solo refuerza */
+.mensaje-info,
+.mensaje-exito,
+.mensaje-aviso {
+  max-width: 70ch;
+  padding: 0.75rem 1rem;
+  color: var(--texto);
+  background: var(--blanco);
+  border: 2px solid var(--verde-oscuro);
+  border-left-width: 8px;
+  border-radius: 0.25rem;
+}
+.mensaje-aviso { border-color: var(--naranja-suave); }
+
+.mensaje-error {
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  font-weight: 700;
+  color: var(--error-texto);
+  background: var(--error-fondo);
+  border-left: 4px solid var(--error-texto);
+}
+
+/* Bloque de información básica de protección de datos (primera capa) */
+.info-datos {
+  max-width: 70ch;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--naranja-suave);
+  border-radius: 0.25rem;
+}
+.info-datos h2 { margin-top: 0; font-size: 1.125rem; }
+
+/* El error de la casilla ocupa su propia línea bajo etiqueta y control */
+.campo-casilla { flex-wrap: wrap; }
+.campo-casilla .mensaje-error { order: 3; flex-basis: 100%; }

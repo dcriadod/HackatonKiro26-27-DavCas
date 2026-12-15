@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alta de donantes · Huella Solidaria</title>
+  <link rel="stylesheet" href="../estilos/base.css">
+  <link rel="stylesheet" href="../estilos/componentes.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <p class="marca">Huella Solidaria</p>
+    <nav class="nav-principal" aria-label="Principal">
+      <ul>
+        <li><a href="../../index.html">Inicio</a></li>
+        <li><a href="panel.html">Panel de gestión</a></li>
+        <li><a href="entidad.html">Entidad</a></li>
+        <li><a href="donante-alta.html" aria-current="page">Alta de donantes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido-principal">
+    <h1>Alta de donantes</h1>
+    <p>Registre los datos fiscales del donante para poder asociarle donaciones y certificados. Todos los datos de ejemplo son ficticios.</p>
+
+    <div id="avisos" role="status"></div>
+
+    <form id="formulario-donante" class="formulario" novalidate>
+      <div class="campo">
+        <label for="nombre">Nombre y apellidos o razón social</label>
+        <input type="text" id="nombre" name="nombre" autocomplete="off" required>
+      </div>
+
+      <div class="campo">
+        <label for="nif">NIF, NIE o CIF</label>
+        <input type="text" id="nif" name="nif" aria-describedby="nif-ayuda" autocomplete="off" required>
+        <p id="nif-ayuda" class="ayuda">Formatos admitidos: NIF (8 números y letra), NIE (X, Y o Z, 7 números y letra) o CIF (letra, 7 números y carácter de control).</p>
+      </div>
+
+      <div class="campo">
+        <label for="domicilioFiscal">Domicilio fiscal</label>
+        <input type="text" id="domicilioFiscal" name="domicilioFiscal" autocomplete="off" required>
+      </div>
+
+      <section class="info-datos" aria-labelledby="info-datos-titulo">
+        <h2 id="info-datos-titulo">Información básica sobre protección de datos</h2>
+        <ul>
+          <li><strong>Responsable:</strong> la entidad donataria indicada en la ficha de la entidad.</li>
+          <li><strong>Finalidad:</strong> registrar la donación y emitir el certificado de donación.</li>
+          <li><strong>Legitimación:</strong> consentimiento de la persona donante.</li>
+          <li><strong>Derechos:</strong> acceso, rectificación, supresión, oposición, limitación y portabilidad de sus datos.</li>
+        </ul>
+        <p>Más información en la <a href="politica-privacidad.html">política de privacidad</a>. Texto orientativo, revisar con asesoría jurídica.</p>
+      </section>
+
+      <div class="campo-casilla">
+        <input type="checkbox" id="consentimiento" name="consentimiento" required>
+        <label for="consentimiento">He leído la <a href="politica-privacidad.html">política de privacidad</a> y consiento el tratamiento de mis datos para registrar la donación y emitir el certificado.</label>
+      </div>
+
+      <div class="acciones">
+        <button type="submit" class="boton">Guardar donante</button>
+      </div>
+    </form>
+
+    <p id="resultado" role="status"></p>
+    <p><a href="panel.html">Volver al panel de gestión</a></p>
+  </main>
+
+  <footer class="pie">
+    <ul>
+      <li><a href="aviso-legal.html">Aviso legal</a></li>
+      <li><a href="politica-privacidad.html">Política de privacidad</a></li>
+    </ul>
+    <p>Texto orientativo, revisar con asesoría jurídica.</p>
+  </footer>
+
+  <script type="module" src="../ui/pagina-comun.js"></script>
+  <script type="module" src="donante-alta-pagina.js"></script>
+</body>
+</html>

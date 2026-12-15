@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aviso legal · Huella Solidaria</title>
   <link rel="stylesheet" href="../estilos/base.css">
+  <link rel="stylesheet" href="../estilos/componentes.css">
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
@@ -15,13 +16,35 @@
       <ul>
         <li><a href="../../index.html">Inicio</a></li>
         <li><a href="panel.html">Panel de gestión</a></li>
+        <li><a href="entidad.html">Entidad</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="contenido-principal">
     <h1>Aviso legal</h1>
-    <p>Página en preparación. Contendrá los datos de la entidad ficticia.</p>
+    <p class="mensaje-aviso">Texto orientativo, revisar con asesoría jurídica.</p>
+
+    <section aria-labelledby="titulo-titular">
+      <h2 id="titulo-titular">Titular del sitio</h2>
+      <ul>
+        <li>Denominación: Asociación Huella Solidaria Ficticia.</li>
+        <li>NIF: G50123454 (ficticio).</li>
+        <li>Domicilio: Calle Ejemplo 12, 50001 Zaragoza.</li>
+        <li>Correo electrónico de contacto: contacto@huella-solidaria.example</li>
+      </ul>
+      <p>La entidad y todos sus datos son ficticios. Los datos vigentes de la entidad se consultan en la <a href="entidad.html">ficha de la entidad</a>.</p>
+    </section>
+
+    <section aria-labelledby="titulo-objeto">
+      <h2 id="titulo-objeto">Objeto</h2>
+      <p>Esta aplicación es un prototipo de uso interno para registrar donaciones en dinero y emitir certificados de donación. No ofrece pasarela de pago ni formulario de donación público.</p>
+    </section>
+
+    <section aria-labelledby="titulo-propiedad">
+      <h2 id="titulo-propiedad">Propiedad intelectual y responsabilidad</h2>
+      <p>Los contenidos se ofrecen con fines de demostración. Los certificados generados tienen carácter orientativo y no sustituyen el asesoramiento fiscal o jurídico.</p>
+    </section>
   </main>
 
   <footer class="pie">
@@ -31,5 +54,7 @@
     </ul>
     <p>Texto orientativo, revisar con asesoría jurídica.</p>
   </footer>
+
+  <script type="module" src="../ui/pagina-comun.js"></script>
 </body>
 </html>

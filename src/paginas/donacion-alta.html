@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro de donaciones · Huella Solidaria</title>
+  <link rel="stylesheet" href="../estilos/base.css">
+  <link rel="stylesheet" href="../estilos/componentes.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <p class="marca">Huella Solidaria</p>
+    <nav class="nav-principal" aria-label="Principal">
+      <ul>
+        <li><a href="../../index.html">Inicio</a></li>
+        <li><a href="panel.html">Panel de gestión</a></li>
+        <li><a href="entidad.html">Entidad</a></li>
+        <li><a href="donacion-alta.html" aria-current="page">Registro de donaciones</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido-principal">
+    <h1>Registro de donaciones</h1>
+    <p>Registre una donación en dinero asociada a un donante para poder emitir su certificado. Todos los datos de ejemplo son ficticios.</p>
+
+    <div id="avisos" role="status"></div>
+
+    <p id="sin-donantes" class="mensaje-aviso" hidden>
+      No hay donantes registrados. <a href="donante-alta.html">Dé de alta un donante</a> antes de registrar una donación.
+    </p>
+
+    <form id="formulario-donacion" class="formulario" novalidate>
+      <div class="campo">
+        <label for="donanteId">Donante</label>
+        <select id="donanteId" name="donanteId" required>
+          <option value="">Seleccione un donante</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="fecha">Fecha de la donación</label>
+        <input type="date" id="fecha" name="fecha" required>
+      </div>
+
+      <div class="campo">
+        <label for="importe">Importe en euros</label>
+        <input type="text" id="importe" name="importe" inputmode="decimal" aria-describedby="importe-ayuda" autocomplete="off" required>
+        <p id="importe-ayuda" class="ayuda">Número mayor que cero con un máximo de dos decimales, por ejemplo 25,50.</p>
+      </div>
+
+      <div class="campo">
+        <label for="formaPago">Forma de pago</label>
+        <select id="formaPago" name="formaPago" required>
+          <option value="">Seleccione una forma de pago</option>
+          <option value="transferencia">Transferencia</option>
+          <option value="tarjeta">Tarjeta</option>
+          <option value="bizum">Bizum</option>
+          <option value="efectivo">Efectivo</option>
+        </select>
+      </div>
+
+      <div class="acciones">
+        <button type="submit" class="boton">Guardar donación</button>
+      </div>
+    </form>
+
+    <p id="resultado" role="status"></p>
+    <p><a href="panel.html">Volver al panel de gestión</a></p>
+  </main>
+
+  <footer class="pie">
+    <ul>
+      <li><a href="aviso-legal.html">Aviso legal</a></li>
+      <li><a href="politica-privacidad.html">Política de privacidad</a></li>
+    </ul>
+    <p>Texto orientativo, revisar con asesoría jurídica.</p>
+  </footer>
+
+  <script type="module" src="../ui/pagina-comun.js"></script>
+  <script type="module" src="donacion-alta-pagina.js"></script>
+</body>
+</html>

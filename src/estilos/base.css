@@ -36,6 +36,9 @@ a:hover { text-decoration-thickness: 3px; }
 
 img { max-width: 100%; height: auto; }
 
+/* El atributo hidden debe ganar a cualquier display definido en otras hojas (p. ej. .formulario) */
+[hidden] { display: none !important; }
+
 /* Foco visible: nunca se elimina */
 :focus-visible {
   outline: 3px solid var(--verde-oscuro);

@@ -4,80 +4,85 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Huella Solidaria · Protección animal en Zaragoza</title>
+  <meta name="theme-color" content="#1F4D3A">
+  <link rel="icon" href="images/Logo-ONG-sin-texto.png">
   <link rel="stylesheet" href="src/estilos/base.css">
   <link rel="stylesheet" href="src/estilos/componentes.css">
+  <link rel="stylesheet" href="src/estilos/tema.css">
 </head>
-<body>
+<body class="pagina-inicio">
   <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
 
   <header class="cabecera">
-    <p class="marca">Huella Solidaria</p>
-    <nav class="nav-principal" aria-label="Principal">
-      <ul>
-        <li><a href="index.html" aria-current="page">Inicio</a></li>
-        <li><a href="src/paginas/panel.html">Panel de gestión</a></li>
-        <li><a href="src/paginas/entidad.html">Entidad</a></li>
-      </ul>
-    </nav>
+    <p class="marca"><a href="index.html"><img src="images/Logo-ONG-sin-texto.png" width="40" height="40" alt="">Huella Solidaria</a></p>
+    <button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-principal">Menú</button>
+    <nav class="nav-principal" id="menu-principal" aria-label="Principal"><ul><li><a href="index.html" aria-current="page">Inicio</a></li><li><a href="src/paginas/panel.html">Panel de gestión</a></li><li><a href="src/paginas/entidad.html">Entidad</a></li><li><a href="src/paginas/donantes.html">Donantes</a></li><li><a href="src/paginas/donaciones.html">Donaciones</a></li></ul></nav>
   </header>
 
   <main id="contenido-principal">
-    <img src="images/logo.svg" width="96" height="96" alt="Logotipo de Huella Solidaria: huella de una pata sobre círculo verde">
-    <h1>Huella Solidaria</h1>
-    <p>
-      Entidad ficticia de protección animal con sede en Zaragoza. Esta aplicación es un
-      prototipo para registrar donaciones en dinero y emitir certificados de donación.
-    </p>
+    <section class="hero" aria-labelledby="titulo-hero">
+      <div class="hero-texto">
+        <h1 id="titulo-hero">Huella Solidaria: una segunda oportunidad para cada animal</h1>
+        <p>Rescatamos, cuidamos y damos en adopción a perros y gatos abandonados en Zaragoza. Esta aplicación gestiona las donaciones y emite certificados válidos para la deducción en el IRPF.</p>
+        <div class="acciones">
+          <a class="boton boton-acento" href="src/paginas/panel.html">Ir al panel de gestión</a>
+          <a class="boton boton-secundario" href="#como-funciona">Cómo funciona</a>
+        </div>
+      </div>
+      <img src="images/hero.svg" width="480" height="400" alt="Ilustración de un perro y un gato sentados juntos sobre una colina verde, con un corazón naranja entre ambos">
+    </section>
 
-    <section aria-labelledby="titulo-mision">
+    <div class="franja"><section class="contenedor" aria-labelledby="titulo-mision">
       <h2 id="titulo-mision">Nuestra misión</h2>
-      <p>
-        Rescatamos animales abandonados en Zaragoza y su entorno, los cuidamos hasta que
-        se recuperan y buscamos un hogar responsable para cada uno. Las donaciones financian
-        la alimentación, la atención veterinaria y el rescate.
-      </p>
-    </section>
+      <p>Rescatamos animales abandonados en Zaragoza y su entorno, los cuidamos hasta que se recuperan y buscamos un hogar responsable para cada uno. En 2025 recogimos a 312 animales y 248 encontraron familia, con la ayuda de 64 personas voluntarias (cifras ficticias de demostración).</p>
+      <ul class="tarjetas">
+        <li class="tarjeta"><div class="icono" aria-hidden="true">🐾</div><h3>Rescate</h3><p>Atendemos avisos de animales abandonados o heridos y los recogemos en menos de 24 horas.</p></li>
+        <li class="tarjeta"><div class="icono" aria-hidden="true">🩺</div><h3>Cuidados veterinarios</h3><p>Vacunas, esterilización, microchip y tratamiento de cada animal hasta su recuperación.</p></li>
+        <li class="tarjeta"><div class="icono" aria-hidden="true">🏠</div><h3>Adopción responsable</h3><p>Entrevistamos a las familias y acompañamos la adaptación durante los primeros meses.</p></li>
+      </ul>
+    </section></div>
 
-    <section aria-labelledby="titulo-a-quien-ayuda">
+    <section class="contenedor" aria-labelledby="titulo-a-quien-ayuda">
       <h2 id="titulo-a-quien-ayuda">A quién ayuda</h2>
-      <p>
-        Huella Solidaria ayuda a las protectoras de animales pequeñas y a las
-        personas que las apoyan con una donación.
-      </p>
-
-      <h3>A la protectora</h3>
-      <p>
-        Muchas protectoras pequeñas llevan hoy las donaciones en hojas de cálculo.
-        Los datos de los donantes y los pagos quedan repartidos en varios ficheros,
-        y preparar cada certificado supone trabajo manual.
-      </p>
-      <p>
-        Esta aplicación reúne en un mismo sitio los donantes y las donaciones, y emite
-        el certificado de cada donación. La entidad ahorra tiempo y evita repetir datos.
-      </p>
-
-      <h3>A la persona donante</h3>
-      <p>
-        Cada certificado recoge los datos que exige el artículo 24 de la Ley 49/2002
-        para la deducción del IRPF: identificación y NIF del donante y de la entidad,
-        la mención de que la entidad figura entre las beneficiarias del mecenazgo,
-        importe, fecha y el carácter irrevocable de la donación. Así, la persona que
-        dona recibe un justificante que sirve para la deducción en la renta siempre
-        que la entidad esté acogida a la Ley 49/2002.
-      </p>
-
-      <p>
-        <a class="boton" href="src/paginas/panel.html">Ir al panel de gestión</a>
-      </p>
+      <ul class="tarjetas">
+        <li class="tarjeta"><h3>A la protectora</h3><p>Muchas protectoras pequeñas llevan las donaciones en hojas de cálculo, con los datos repartidos en varios ficheros. Aquí donantes y donaciones están en un mismo sitio y cada certificado se emite en segundos, sin repetir datos.</p></li>
+        <li class="tarjeta"><h3>A la persona donante</h3><p>Cada certificado recoge lo que exige el artículo 24 de la Ley 49/2002: identificación y NIF de donante y entidad, mención de que la entidad es beneficiaria del mecenazgo, importe, fecha y carácter irrevocable de la donación. Sirve para la deducción en la renta si la entidad está acogida a la Ley 49/2002.</p></li>
+      </ul>
     </section>
+
+    <div class="franja"><section class="contenedor" id="como-funciona" aria-labelledby="titulo-como">
+      <h2 id="titulo-como">Cómo funciona</h2>
+      <ol class="pasos">
+        <li><a href="src/paginas/entidad.html">Revisa la ficha de la entidad</a>: denominación, NIF y acogida a la Ley 49/2002.</li>
+        <li><a href="src/paginas/donante-alta.html">Da de alta al donante</a> con su NIF, domicilio fiscal y consentimiento.</li>
+        <li><a href="src/paginas/donacion-alta.html">Registra la donación</a>: fecha, importe y forma de pago.</li>
+        <li><a href="src/paginas/donaciones.html">Emite el certificado</a> desde el listado e imprímelo.</li>
+      </ol>
+    </section></div>
+
+    <section class="contenedor" aria-labelledby="titulo-historias">
+      <h2 id="titulo-historias">Historias de segundas oportunidades</h2>
+      <ul class="tarjetas">
+        <li class="tarjeta historia"><h3>Canela</h3><p>Mestiza de tres años, apareció desnutrida en un polígono de las afueras. Tras dos meses de cuidados vive con una familia del barrio de Delicias.</p></li>
+        <li class="tarjeta historia"><h3>Mochi</h3><p>Gato de ocho meses rescatado de una colonia sin control. Hoy duerme en un piso del Actur y ya no se separa de su cuidadora.</p></li>
+      </ul>
+    </section>
+
+    <div class="cta"><section class="contenedor" aria-labelledby="titulo-cta">
+      <h2 id="titulo-cta">Gestiona tu primera donación</h2>
+      <p>Empieza por el panel: en pocos pasos tendrás el certificado listo para entregar al donante.</p>
+      <p><a class="boton boton-acento" href="src/paginas/panel.html">Ir al panel de gestión</a></p>
+    </section></div>
   </main>
 
   <footer class="pie">
-    <ul>
-      <li><a href="src/paginas/aviso-legal.html">Aviso legal</a></li>
-      <li><a href="src/paginas/politica-privacidad.html">Política de privacidad</a></li>
-    </ul>
-    <p>Texto orientativo, revisar con asesoría jurídica. Entidad y datos ficticios.</p>
+    <div class="pie-grid">
+      <div><p class="pie-titulo">Huella Solidaria</p><p>Protección animal en Zaragoza: rescate, cuidados veterinarios y adopción responsable.</p></div>
+      <nav aria-label="Secciones"><p class="pie-titulo">Secciones</p><ul><li><a href="index.html" aria-current="page">Inicio</a></li><li><a href="src/paginas/panel.html">Panel de gestión</a></li><li><a href="src/paginas/entidad.html">Entidad</a></li></ul></nav>
+      <div><p class="pie-titulo">Información legal</p><ul><li><a href="src/paginas/aviso-legal.html">Aviso legal</a></li><li><a href="src/paginas/politica-privacidad.html">Política de privacidad</a></li></ul></div>
+    </div>
+    <p class="pie-nota">Texto orientativo, revisar con asesoría jurídica. Prototipo con entidad y datos ficticios.</p>
   </footer>
+  <script type="module" src="src/ui/navegacion.js"></script>
 </body>
 </html>

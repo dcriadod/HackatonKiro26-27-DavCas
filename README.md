@@ -1,5 +1,7 @@
 # Huella Solidaria
 
+INTEGRANTES: David Criado Díez, Lucas Sánchez Gimeno
+
 Prototipo web para que una ONG ficticia de protección animal con sede en Zaragoza registre donaciones en dinero y emita certificados imprimibles válidos para la deducción del IRPF (art. 24 de la Ley 49/2002).
 
 Flujo principal: **registrar donante → registrar donación → emitir certificado → imprimir o guardar como PDF** desde el navegador.

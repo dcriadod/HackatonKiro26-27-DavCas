@@ -34,13 +34,21 @@
 
     <div class="franja"><section class="contenedor" aria-labelledby="titulo-mision">
       <h2 id="titulo-mision">Nuestra misión</h2>
-      <p>Rescatamos animales abandonados en Zaragoza y su entorno, los cuidamos hasta que se recuperan y buscamos un hogar responsable para cada uno. En 2025 recogimos a 312 animales y 248 encontraron familia, con la ayuda de 64 personas voluntarias (cifras ficticias de demostración).</p>
+      <p>Rescatamos animales abandonados en Zaragoza y su entorno, los cuidamos hasta que se recuperan y buscamos un hogar responsable para cada uno. </p>
+      <p id="datos-entidad">Entidad ficticia de demostración con sede en Zaragoza.</p>
       <ul class="tarjetas">
         <li class="tarjeta"><div class="icono" aria-hidden="true">🐾</div><h3>Rescate</h3><p>Atendemos avisos de animales abandonados o heridos y los recogemos en menos de 24 horas.</p></li>
         <li class="tarjeta"><div class="icono" aria-hidden="true">🩺</div><h3>Cuidados veterinarios</h3><p>Vacunas, esterilización, microchip y tratamiento de cada animal hasta su recuperación.</p></li>
         <li class="tarjeta"><div class="icono" aria-hidden="true">🏠</div><h3>Adopción responsable</h3><p>Entrevistamos a las familias y acompañamos la adaptación durante los primeros meses.</p></li>
       </ul>
     </section></div>
+
+    <section class="contenedor" aria-labelledby="titulo-impacto">
+      <h2 id="titulo-impacto">Nuestro impacto en donaciones</h2>
+      <div id="avisos-impacto"></div>
+      <p id="impacto-respaldo">Las cifras de donaciones y donantes se muestran cuando la aplicación está en marcha con JavaScript activado.</p>
+      <dl class="tarjetas" id="cifras-impacto" aria-live="polite" hidden></dl>
+    </section>
 
     <section class="contenedor" aria-labelledby="titulo-a-quien-ayuda">
       <h2 id="titulo-a-quien-ayuda">A quién ayuda</h2>
@@ -84,5 +92,6 @@
     <p class="pie-nota">Texto orientativo, revisar con asesoría jurídica. Prototipo con entidad y datos ficticios.</p>
   </footer>
   <script type="module" src="src/ui/navegacion.js"></script>
+  <script type="module" src="src/paginas/inicio.js"></script>
 </body>
 </html>

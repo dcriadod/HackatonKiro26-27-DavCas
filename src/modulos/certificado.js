@@ -1,7 +1,7 @@
 // Certificado de donación: comprobación de datos y construcción del modelo. Sin DOM (R4).
 // El certificado se calcula cada vez y no se guarda.
 
-import { ETIQUETAS_PAGO } from './donaciones.js';
+import { ETIQUETAS_PAGO } from './donaciones-validacion.js';
 import { formatearFecha, formatearImporte } from './formato.js';
 
 export const MOTIVO_SIN_ACOGIDA =

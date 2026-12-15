@@ -455,6 +455,30 @@
         "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
         "timestamp": 1797329020950
       }
+    ],
+    "19.1 `server.js`, esquema y API: servidor con `node:http` y `node:sqlite` que sirve los estáticos y la API JSON, escucha solo en `127.0.0.1`, crea el esquema (tablas `entidad`, `donantes` y `donaciones` con claves foráneas, NIF único y `CHECK` en importe y forma de pago), valida en servidor, usa solo consultas parametrizadas y exporta `crearServidor(rutaBd)` para usar `':memory:'`.": [
+      {
+        "executionId": "4f38507d-f2de-4979-994b-d2d7fa574dcd",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797329474183
+      },
+      {
+        "executionId": "4f38507d-f2de-4979-994b-d2d7fa574dcd",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797329562508
+      }
+    ],
+    "19.2 Sembrado idempotente desde el JSON: `scripts/sembrar.mjs` carga `data/donaciones.json` en la base dentro de una transacción, sin duplicar registros ya existentes, y con `--reset` borra las tablas antes de sembrar. Exporta `sembrar(db, semilla, { reset })` para probarla.": [
+      {
+        "executionId": "4f38507d-f2de-4979-994b-d2d7fa574dcd",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797329569820
+      },
+      {
+        "executionId": "4f38507d-f2de-4979-994b-d2d7fa574dcd",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797329624440
+      }
     ]
   }
 }

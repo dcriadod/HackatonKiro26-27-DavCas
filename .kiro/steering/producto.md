@@ -23,19 +23,33 @@ Todo en español: interfaz, mensajes de error, comentarios del código y documen
 - Definir los colores como variables CSS (`:root`) y comprobar el contraste antes de usarlos.
 
 ## Stack
-- HTML, CSS y JavaScript puros (ES modules). Sin librerías, frameworks ni dependencias externas, y sin backend.
-- Los datos se guardan en `localStorage`. En la primera carga se inicializan desde `data/donaciones.json`.
+- Frontend: HTML, CSS y JavaScript puros (ES modules). Sin librerías, frameworks ni dependencias externas en el navegador.
+- Backend mínimo: Node.js con el módulo integrado `node:sqlite`. **Sin dependencias npm** (no hay `package.json` con dependencias ni `node_modules`).
+- `server.js` sirve los ficheros estáticos y una API JSON. Escucha **solo en `127.0.0.1`**, nunca en `0.0.0.0`.
+- El 100 % de los datos (entidad, donantes y donaciones) vive en SQLite, en `data/huella.db`. Ese fichero está en `.gitignore`.
+- `data/donaciones.json` se usa únicamente como **semilla** para poblar la base (script de sembrado). La aplicación no lo lee en funcionamiento normal.
+- Todas las consultas SQL son **parametrizadas** (`?`). Nunca se construyen por concatenación ni interpolación de cadenas.
+- El navegador no guarda datos de la aplicación (ni `localStorage` ni `sessionStorage` ni cookies de datos).
+- Arranque: `node server.js` (el comando `python -m http.server` ya no sirve, porque no hay API).
 - No se usan CDN, fuentes ni scripts remotos.
+
+## Ejecución exclusivamente local
+- La aplicación se ejecuta **solo en localhost**. El servidor escucha en `127.0.0.1` y se accede con `http://127.0.0.1:3000`.
+- Sin servicios cloud ni recursos externos: ningún CDN, fuente remota ni petición a terceros, ni en el HTML, ni en el CSS, ni en el JavaScript.
+- No se publica en GitHub Pages ni en servicios similares (Netlify, Vercel, etc.). Un alojamiento estático no tiene servidor ni base de datos, y los datos son personales aunque sean ficticios en la demo.
 
 ## Estructura del proyecto
 ```
-src/      código (HTML, CSS y JavaScript)
-data/     datos (donaciones.json)
+server.js servidor Node (estáticos + API JSON, solo 127.0.0.1)
+src/      código del frontend (HTML, CSS y JavaScript)
+data/     huella.db (SQLite, no se versiona) y donaciones.json (solo semilla)
+scripts/  sembrar.mjs (carga la semilla en la base)
 images/   imágenes
 docs/     documentación
 ```
 
 ## Reglas de código
 - Código modular: un módulo por responsabilidad (almacenamiento, validación, render, certificado).
+- En el frontend, solo `almacenamiento.js` habla con la API. El resto de módulos no llama a `fetch`.
 - Funciones pequeñas con nombres claros en español o inglés coherente, y comentarios en español.
 - Sin secrets, claves ni tokens en el código ni en los datos.

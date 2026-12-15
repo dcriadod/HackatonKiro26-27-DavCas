@@ -3,7 +3,7 @@
 Feature: Núcleo de Huella Solidaria
 
 ## Introduction
-Núcleo funcional del prototipo "Huella Solidaria", app de una ONG ficticia de protección animal (Zaragoza). Permite registrar donantes y donaciones en dinero y emitir un certificado imprimible por donación, conforme al art. 24 de la Ley 49/2002. Se desarrolla en 3 horas con HTML, CSS y JavaScript sin dependencias ni backend. Los datos se guardan en `localStorage` y se inicializan desde `data/donaciones.json`.
+Núcleo funcional del prototipo "Huella Solidaria", app de una ONG ficticia de protección animal (Zaragoza). Permite registrar donantes y donaciones en dinero y emitir un certificado imprimible por donación, conforme al art. 24 de la Ley 49/2002. Se desarrolla en 3 horas con HTML, CSS y JavaScript puros en el navegador y un servidor Node mínimo, sin dependencias npm. Los datos se guardan en una base SQLite local (`data/huella.db`) a la que accede un servidor Node (`node:sqlite`) que escucha solo en `127.0.0.1` (puerto 3000) y sirve las páginas y una API JSON. La aplicación funciona exclusivamente en local: se accede con `http://127.0.0.1:3000`, no usa servicios cloud ni recursos externos (sin CDN, fuentes remotas ni peticiones a terceros) y no se publica en GitHub Pages ni en servicios similares. `data/donaciones.json` se usa únicamente como semilla para cargar datos ficticios en la base.
 
 Se aplican de forma transversal los ficheros de steering `producto.md`, `accesibilidad-responsive.md`, `proteccion-datos.md` y `certificado.md`.
 
@@ -33,7 +33,8 @@ Certificado anual, generación de PDF, donaciones periódicas, simulador de IRPF
 - **NIF, NIE, CIF**: documentos de identificación fiscal de personas físicas españolas, extranjeras y jurídicas.
 - **NIF parcialmente oculto**: NIF en el que solo se ven los 3 últimos caracteres (por ejemplo, `*****23T`).
 - **Consentimiento RGPD**: casilla, sin marcar por defecto, con la que el donante acepta el tratamiento de sus datos.
-- **localStorage**: almacenamiento del navegador donde se guardan los datos de la aplicación.
+- **Base de datos SQLite**: fichero local `data/huella.db` donde se guardan todos los datos de la aplicación (entidad, donantes y donaciones). No se versiona.
+- **Servidor Node**: programa `server.js` que sirve las páginas y la API JSON, accede a la base de datos y escucha solo en `127.0.0.1` (puerto 3000).
 - **Sistema**: la aplicación web Huella Solidaria.
 
 ## Requirements
@@ -44,7 +45,7 @@ Certificado anual, generación de PDF, donaciones periódicas, simulador de IRPF
 
 #### Acceptance Criteria
 1. WHEN la persona gestora abre la ficha de la entidad por primera vez THEN el sistema SHALL mostrar los datos de la entidad ficticia cargados por defecto (denominación, NIF, domicilio y acogida al régimen).
-2. WHEN la persona gestora guarda la ficha con denominación, NIF y domicilio válidos THEN el sistema SHALL almacenarlos en `localStorage` y confirmar el guardado con un mensaje de texto.
+2. WHEN la persona gestora guarda la ficha con denominación, NIF y domicilio válidos THEN el sistema SHALL almacenarlos en la base de datos SQLite y confirmar el guardado con un mensaje de texto.
 3. IF la denominación está vacía THEN el sistema SHALL mostrar un error de texto vinculado al campo y no guardar.
 4. IF el NIF de la entidad no tiene formato válido de CIF THEN el sistema SHALL mostrar un error de texto vinculado al campo y no guardar.
 5. WHEN la persona gestora marca la casilla «Entidad acogida al régimen de la Ley 49/2002» THEN el sistema SHALL guardar ese valor y permitir emitir certificados.
@@ -82,8 +83,8 @@ Certificado anual, generación de PDF, donaciones periódicas, simulador de IRPF
 7. IF la fecha está vacía o es posterior a la fecha actual THEN el sistema SHALL mostrar un error de texto y no guardar.
 8. IF la forma de pago no es una de las cuatro permitidas THEN el sistema SHALL mostrar un error de texto y no guardar.
 9. WHEN se guarda una donación THEN el sistema SHALL mostrar el importe con formato español (p. ej. «1.250,50 €»).
-10. WHEN se carga la aplicación por primera vez THEN el sistema SHALL inicializar donantes y donaciones desde `data/donaciones.json`, solo con datos ficticios.
-11. IF `data/donaciones.json` no se puede cargar THEN el sistema SHALL continuar con datos vacíos y mostrar un aviso en texto.
+10. WHEN se ejecuta el script de sembrado THEN el sistema SHALL cargar en la base de datos las donaciones y los donantes de `data/donaciones.json`, solo con datos ficticios, sin duplicar registros ya existentes.
+11. IF la base de datos está vacía THEN el sistema SHALL mostrar las tablas vacías con un aviso en texto que indique cómo cargar los datos de demostración.
 
 ### Requirement 4: Certificado individual de una donación
 
@@ -141,8 +142,8 @@ Certificado anual, generación de PDF, donaciones periódicas, simulador de IRPF
 6. WHEN la pantalla mide 320 px THEN el sistema SHALL ser usable sin scroll horizontal y con botones de al menos 44×44 px.
 7. WHEN el usuario tiene activado `prefers-reduced-motion: reduce` THEN el sistema SHALL no mostrar animaciones ni transiciones.
 8. WHEN se almacenan datos THEN el sistema SHALL guardar solo los campos necesarios y SHALL NOT incluir claves ni datos personales reales.
-9. WHEN se vuelve a abrir la aplicación THEN el sistema SHALL conservar los datos guardados en `localStorage`.
-10. IF `localStorage` no está disponible THEN el sistema SHALL mostrar un aviso en texto y no perder la sesión actual.
+9. WHEN se vuelve a abrir la aplicación o se reinicia el servidor THEN el sistema SHALL conservar los datos guardados en la base de datos SQLite.
+10. IF el servidor o la base de datos no están disponibles THEN el sistema SHALL mostrar un aviso en texto, conservar los valores escritos en el formulario y no dar por guardado ningún dato.
 
 ### Requirement 8: Exportar y eliminar un donante (mejora M1)
 

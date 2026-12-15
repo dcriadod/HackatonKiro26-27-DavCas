@@ -13,7 +13,8 @@ Huella Solidaria es un prototipo web que reúne donantes y donaciones en un úni
 - Registro de donaciones en dinero (transferencia, tarjeta, bizum, efectivo).
 - Certificado con identificación de donante y entidad, mención de entidad beneficiaria del mecenazgo, importe, fecha, forma de pago, carácter irrevocable y fecha de emisión.
 - Listados con el NIF parcialmente oculto (`*****23T`).
-- HTML, CSS y JavaScript sin dependencias, sin CDN y sin backend. Los datos se guardan en el `localStorage` del navegador y se inicializan desde `data/donaciones.json`.
+- Funciona exclusivamente en local: un servidor Node.js mínimo (`node server.js`, sin dependencias npm) que escucha solo en `127.0.0.1:3000`. Frontend en HTML, CSS y JavaScript puros, sin CDN ni recursos externos.
+- Los datos viven en una base SQLite local (`data/huella.db`, no versionada). `data/donaciones.json` solo es la semilla de demo (`node scripts/sembrar.mjs --reset`).
 
 ## Público
 - **Usuaria directa:** la persona gestora de una protectora pequeña (tesorería o administración, a menudo voluntaria).
@@ -46,7 +47,7 @@ Huella Solidaria es un prototipo web que reúne donantes y donaciones en un úni
 
 ## Demostración en 3 minutos
 
-Preparación: servir la carpeta con `python -m http.server 8000` y abrir `http://localhost:8000/index.html` con datos recién cargados (si hace falta, borrar el `localStorage` del sitio). Los tiempos son orientativos.
+Preparación (Node.js 22.5 o posterior): regenerar los datos de demo con `node scripts/sembrar.mjs --reset`, arrancar con `node server.js` y abrir `http://127.0.0.1:3000/`. Node puede mostrar un aviso de módulo experimental por `node:sqlite`; es esperable. Los tiempos son orientativos.
 
 ### Guion con el orden de pantallas
 
@@ -61,7 +62,7 @@ Preparación: servir la carpeta con `python -m http.server 8000` y abrir `http:/
 | 2:25 a 2:55 | Certificado (`certificado.html?id=…`) | Recorrer los datos: entidad, donante con NIF completo, mención de entidad beneficiaria, importe y fecha, carácter irrevocable, fecha de emisión y aviso de texto orientativo. Pulsar «Imprimir certificado» y mostrar la vista previa: una página A4, en blanco y negro, sin cabecera, navegación ni pie. |
 | 2:55 a 3:00 | Cierre | Mencionar los límites y los siguientes pasos. |
 
-Plan B si algo falla en directo: el flujo completo está cubierto por `pruebas/flujo-completo.test.mjs` (`node --test pruebas/`), y `data/donaciones.json` trae donantes y donaciones de ejemplo para ir directo al listado y al certificado.
+Plan B si algo falla en directo: el flujo completo está cubierto por `pruebas/flujo-completo.test.mjs` (`node --test pruebas/`), y la semilla (12 donantes y 45 donaciones ficticias) permite ir directo al listado y al certificado tras `node scripts/sembrar.mjs --reset`.
 
 ## Cómo se cumple la Ley 49/2002 (art. 24)
 El certificado de cada donación incluye, y no se emite si falta alguno de estos datos (se muestra qué dato falta):
@@ -94,7 +95,9 @@ Marco: RGPD, LOPDGDD y LSSI.
 - **Información y consentimiento:** el formulario de alta de donante muestra la información básica (responsable, finalidad, legitimación, derechos y enlace a la política) antes del botón de envío. La casilla de consentimiento está sin marcar y es obligatoria. Se guarda la fecha y hora del consentimiento y la versión de la política.
 - **Minimización:** solo se piden nombre o razón social, documento fiscal, domicilio fiscal, importe, fecha y forma de pago.
 - **Exposición limitada:** los listados y el selector de donantes muestran el NIF parcialmente oculto. El NIF completo solo aparece en el certificado.
-- **Sin servicios externos:** no hay CDN, fuentes, scripts ni peticiones remotas.
+- **Datos en SQLite local:** todos los datos personales se guardan solo en `data/huella.db`, en el equipo, y el fichero no se versiona. El navegador no guarda datos de la aplicación. Las consultas SQL son parametrizadas.
+- **Solo localhost:** el servidor escucha en `127.0.0.1`, así que la API no es accesible desde otros equipos de la red. Solo sirve `index.html`, `src/` e `images/`: `data/`, `server.js` y el resto devuelven 404 (comprobado con pruebas automáticas).
+- **Sin servicios externos:** no hay servicios cloud, CDN, fuentes, scripts ni peticiones remotas (`node pruebas/comprobar-enlaces.mjs` lo revisa). No se publica en GitHub Pages ni similares.
 - **Textos legales:** aviso legal y política de privacidad enlazados en el pie de todas las páginas, marcados como «Texto orientativo, revisar con asesoría jurídica».
 - **Datos ficticios:** todos los NIF y datos personales del repositorio son inventados.
 
@@ -103,13 +106,13 @@ Marco: RGPD, LOPDGDD y LSSI.
 | Elemento | Qué es en el proyecto | Fichero |
 |----------|----------------------|---------|
 | Steering | Reglas permanentes que guían al agente: producto, accesibilidad y responsive, protección de datos, certificado, datos sintéticos y seguridad | `.kiro/steering/` |
-| Spec | Requisitos (7), diseño y 18 tareas ordenadas para 3 horas, con el flujo de trabajo requisitos, diseño y tareas | `.kiro/specs/nucleo-huella-solidaria/` |
+| Spec | Requisitos (7), diseño y 19 tareas ordenadas para 3 horas, con el flujo de trabajo requisitos, diseño y tareas | `.kiro/specs/nucleo-huella-solidaria/` |
 | Hook | Al guardar un HTML de `src/` o `index.html`, el agente revisa `lang="es"`, un único `h1`, `label` en cada campo y `alt` en imágenes, e informa sin modificar el fichero | `.kiro/hooks/revisar-html-al-guardar.json` |
 | Skill | Revisa un certificado frente al art. 24 y emite un informe en español con cada punto como cumple o no cumple y su ubicación en el código | `.kiro/skills/revision-art24/SKILL.md` |
 
 Resultados: la skill revisó el certificado y la revisión final encontró y corrigió cuatro fallos (formulario de donación visible sin donantes, enlaces de acción por debajo de 44×44 px, enlaces «Ver certificado» idénticos y falta de prueba del flujo completo).
 
-Nota de coherencia: en `.kiro/steering/` hay también ficheros de una versión anterior del planteamiento (`tech.md`, `product.md`, `seguridad.md`) que describen un stack con Python, Flask y SQLite. El prototipo real es HTML, CSS y JavaScript sin backend, según `producto.md`. Conviene retirarlos o actualizarlos.
+Nota de coherencia: en `.kiro/steering/` hay también ficheros de una versión anterior del planteamiento (`tech.md`, `product.md`, `seguridad.md`) que describen un stack con Python, Flask y SQLite. El prototipo real es HTML, CSS y JavaScript en el navegador con un servidor Node.js y SQLite local, según `producto.md`. Conviene retirarlos o actualizarlos.
 
 ## Límites del prototipo
 
@@ -117,12 +120,13 @@ Nota de coherencia: en `.kiro/steering/` hay también ficheros de una versión a
 - No es una pasarela de pago: registra donaciones, no las cobra.
 - No genera certificado anual, PDF propio, donaciones periódicas, simulador de IRPF ni modelo 182. El PDF se obtiene con «Imprimir» y «Guardar como PDF» del navegador.
 - No hay autenticación ni roles: quien abre la aplicación ve todo.
-- Los datos se guardan solo en el navegador del equipo que se usa. Se pueden perder si se borra el almacenamiento y no hay copias de seguridad.
+- Solo funciona en local: los datos están en `data/huella.db` del equipo donde se ejecuta `node server.js`. No hay acceso remoto, cifrado de la base ni copias de seguridad automáticas.
+- Requiere Node.js 22.5 o posterior, y `node:sqlite` es experimental.
 - Los textos legales y del certificado son orientativos y requieren revisión jurídica.
-- No se pueden editar ni eliminar donantes ni donaciones. La mejora opcional de exportar y eliminar donante (tarea 18) no está hecha.
+- No se pueden editar donantes ni donaciones. Sí se puede exportar y eliminar un donante con sus donaciones (mejora M1).
 
 ### Lo que no se ha verificado en navegador
-La revisión final (`docs/pruebas.md`) se hizo sin navegador disponible. Las pruebas automáticas pasan (39 de 39 en `node --test pruebas/` y comprobación de enlaces correcta), pero lo siguiente está comprobado solo por lectura del código y sigue pendiente:
+La revisión final (`docs/pruebas.md`) se hizo sin navegador disponible. Las pruebas automáticas pasan (68 de 68 en `node --test pruebas/`, y la comprobación de enlaces y de recursos externos es correcta), pero lo siguiente está comprobado solo por lectura del código y sigue pendiente:
 
 - Foco visible real, orden de tabulación y funcionamiento de «Saltar al contenido».
 - Ausencia de scroll horizontal a 320 px y comportamiento con zoom al 200 %.
@@ -130,9 +134,9 @@ La revisión final (`docs/pruebas.md`) se hizo sin navegador disponible. Las pru
 - Vista previa de impresión del certificado: una sola página A4, sin cabecera, navegación, pie ni botones, en blanco y negro.
 - Que `window.print()` abre el diálogo de impresión.
 - Contraste medido con una herramienta como Lighthouse (hasta ahora, solo calculado sobre los valores del CSS).
-- Navegación real con `python -m http.server 8000`: carga de módulos ES y de `data/donaciones.json` sin errores 404.
+- Navegación real con `node server.js` en `http://127.0.0.1:3000/`: carga de módulos ES y de las llamadas a la API sin errores en la consola.
 - Lectura con lector de pantalla de errores y avisos `role="status"`.
-- Comportamiento con `localStorage` no disponible.
+- Comportamiento en el navegador cuando el servidor no responde (aviso con `role="alert"` y botón «Reintentar»), comprobado solo por código.
 - El hook de revisión al guardar no se ha probado todavía en el IDE (`docs/prueba-hook-revision.md`); solo se revisó a mano `entidad.html` con sus mismos criterios.
 
 Conviene hacer estas comprobaciones antes de la demostración, sobre todo la vista previa de impresión.
@@ -141,7 +145,7 @@ Conviene hacer estas comprobaciones antes de la demostración, sobre todo la vis
 1. **Verificar en navegador.** Cerrar la lista pendiente anterior y probar en los navegadores y dispositivos habituales de la entidad.
 2. **Validar con entidades reales.** Probar con una o dos protectoras pequeñas, en un piloto con sus propios flujos, y medir el tiempo y los errores antes y después.
 3. **Revisión jurídica.** Revisar con asesoría el contenido del certificado, el aviso legal, la política de privacidad y el modelo de consentimiento. Confirmar los requisitos vigentes de la Ley 49/2002 y de la normativa fiscal.
-4. **Almacenamiento seguro.** Sustituir `localStorage` por una base de datos con copias de seguridad, cifrado y control de acceso.
+4. **Almacenamiento seguro.** Pasar de la base SQLite local a un servicio con copias de seguridad, cifrado y control de acceso. Hoy se ejecuta solo en localhost y no se publica en servicios cloud.
 5. **Autenticación y roles.** Añadir inicio de sesión y permisos para distinguir quién puede ver el NIF completo, emitir certificados o borrar datos.
 6. **Protección de datos completa.** Registro de actividades de tratamiento, plazos de conservación, procedimiento para ejercer derechos (acceso, portabilidad y supresión; la mejora de exportar y eliminar donante es un primer paso) y análisis de si hace falta evaluación de impacto o delegado.
 7. **Funciones fiscales.** Certificado anual, PDF, donaciones periódicas y modelo 182 con la Agencia Tributaria.

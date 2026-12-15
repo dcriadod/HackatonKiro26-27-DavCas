@@ -1,6 +1,6 @@
 # Revisión final y resultado de las pruebas
 
-Revisión de la tarea 16. No había navegador disponible, así que las listas de comprobación del `README.md` se pasaron **revisando el código** de las 10 páginas (`index.html` y `src/paginas/*.html`), de `src/estilos/*.css` y de `src/ui/*.js`. Lo que solo se puede confirmar en un navegador se lista en «Pendiente de verificar en navegador».
+Revisión de la tarea 16, actualizada tras la migración a SQLite local (tarea 19). No había navegador disponible, así que las listas de comprobación del `README.md` se pasaron **revisando el código** de las 10 páginas (`index.html` y `src/paginas/*.html`), de `src/estilos/*.css` y de `src/ui/*.js`. Lo que solo se puede confirmar en un navegador se lista en «Pendiente de verificar en navegador».
 
 Todos los datos y textos son ficticios y orientativos.
 
@@ -8,9 +8,13 @@ Todos los datos y textos son ficticios y orientativos.
 
 | Comprobación | Comando | Resultado |
 |--------------|---------|-----------|
-| Pruebas de dominio y flujo completo | `node --test pruebas/` | 39 pruebas, 39 correctas, 0 fallos |
-| Rutas, enlaces y pie legal | `node pruebas/comprobar-enlaces.mjs` | Correcto: 10 páginas, rutas y enlaces legales válidos |
+| Pruebas de dominio, flujo completo y servidor | `node --test pruebas/` | 68 pruebas, 68 correctas, 0 fallos |
+| Rutas, enlaces, pie legal y recursos externos | `node pruebas/comprobar-enlaces.mjs` | Correcto: 10 páginas, rutas y enlaces legales válidos, y 34 ficheros de `index.html`, `src/` e `images/` sin recursos externos |
 | Revisión de la skill del art. 24 | `.kiro/skills/revision-art24/SKILL.md` | 9 de 9 puntos cumplen (ver apartado 4) |
+
+Todas las pruebas usan una base en memoria (`crearServidor(':memory:')`) y no tocan `data/huella.db`. Las permanentes de `pruebas/servidor-memoria.test.mjs` cubren rutas prohibidas (`/data/huella.db`, `/server.js` y `/../package.json`, también codificada, devuelven 404), ausencia de borrados masivos (`DELETE /api/donantes` y `/api/donaciones` devuelven 405) y sembrado idempotente (con y sin `--reset`). Ejecución: Node.js 22.5 o posterior; `node:sqlite` puede mostrar un aviso de módulo experimental.
+
+La revisión de recursos externos de la tarea 16 se repitió tras la migración y ahora la automatiza `comprobar-enlaces.mjs` (`http://`, `https://` o `//` en `src`/`href`, `@import`, `url()`, `fetch` e `import`). Excepción documentada: el espacio de nombres `http://www.w3.org/2000/svg`. No hay enlaces `<a href>` externos.
 
 Comprobación estructural por script sobre las 10 páginas: `lang="es"`, un solo `<h1>`, enlace «Saltar al contenido» y `<main id="contenido-principal">` presentes, sin `id` duplicados, todo `input`/`select` con su `<label for>` y ninguna `<img>` sin `alt`. En el CSS y JS no hay `outline: none` ni `innerHTML`.
 
@@ -65,7 +69,7 @@ Conclusión: cumple los 9 puntos. Es una revisión orientativa de la implementac
 
 ## 6. Flujo completo (por módulos en Node)
 
-`pruebas/flujo-completo.test.mjs` ejecuta los módulos reales con un `localStorage` en memoria y `fetch` leyendo `data/donaciones.json` del disco. Resultado: correcto.
+`pruebas/flujo-completo.test.mjs` ejecuta los módulos reales contra un servidor con base SQLite en memoria (`crearServidor(':memory:')`), sin navegador. Resultado: correcto.
 
 Revisión de la parte de interfaz (por código): `donante-alta-pagina.js` → `crearDonante`; `donacion-alta-pagina.js` → `crearDonacion`; `donaciones-pagina.js` enlaza a `certificado.html?id=…`; `certificado-pagina.js` llama a `construirCertificado` y a `window.print()`. Los NIF salen enmascarados en los listados y el selector de donantes (R5.7) y completos solo en el certificado (R4.10).
 
@@ -77,9 +81,9 @@ Revisión de la parte de interfaz (por código): `donante-alta-pagina.js` → `c
 - Vista previa de impresión del certificado: una sola página A4, sin cabecera, navegación, pie ni botones, en blanco y negro.
 - Que `window.print()` abre el diálogo de impresión.
 - Contraste medido con una herramienta (Lighthouse o similar). El cálculo se hizo sobre los valores del CSS.
-- Navegación real con `python -m http.server 8000`: carga de módulos ES y de `data/donaciones.json` sin errores 404 en la consola.
+- Navegación real con `node server.js` en `http://127.0.0.1:3000/`: carga de módulos ES y de las llamadas a la API sin errores en la consola.
 - Lectura con un lector de pantalla de los mensajes de error y de los avisos `role="status"`.
-- `localStorage` no disponible (modo restrictivo del navegador): aviso en texto y sesión conservada.
+- Servidor parado o sin respuesta: aviso en texto con `role="alert"`, botón «Reintentar» y valores del formulario conservados (comprobado solo por código).
 - El hook de revisión al guardar (`docs/prueba-hook-revision.md`) sigue pendiente de probar en el IDE.
 
 ## 8. Mejora M1: exportar y eliminar donante

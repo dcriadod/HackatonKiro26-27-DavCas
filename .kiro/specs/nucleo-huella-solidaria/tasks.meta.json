@@ -513,6 +513,37 @@
         "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
         "timestamp": 1797330074122
       }
+    ],
+    "19.5 Pruebas con base en memoria: reescribir las pruebas que dependían del almacenamiento anterior y añadir pruebas con `crearServidor(':memory:')` para `crearDonante` y `crearDonacion` (éxito, NIF duplicado, donante inexistente y consentimiento ausente), las restricciones de la base (`UNIQUE`, clave foránea, `CHECK` de importe y forma de pago, borrado en cascada), el sembrado idempotente y `--reset`, y exportar y eliminar donante. Añadir una prueba de rutas no públicas que verifique que `/data/huella.db`, `/server.js` y `/../package.json` (también codificada) devuelven 404, que `/index.html` devuelve 200 y que `DELETE /api/donantes` devuelve 405. Ninguna prueba toca `data/huella.db`.": [
+      {
+        "executionId": "16b7d7eb-1d3c-4029-bf02-8e770e412229",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797330359657
+      },
+      {
+        "executionId": "16b7d7eb-1d3c-4029-bf02-8e770e412229",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797330402845
+      }
+    ],
+    "19.6 README, `.gitignore` y comprobación final: actualizar `README.md` y `docs/` (arranque con `node server.js` y dirección `http://127.0.0.1:3000/`, sembrado, versión mínima de Node, aviso de módulo experimental, `docs/pruebas.md` y `docs/pitch.md`), añadir `data/huella.db` (y sus ficheros `-wal` y `-shm`) a `.gitignore`, actualizar `comprobar-enlaces.mjs` si hace falta y comprobar con una búsqueda que no queda ninguna mención a `localStorage` ni a `huellaSolidaria.v1` en el código ni en la documentación.": [
+      {
+        "executionId": "16b7d7eb-1d3c-4029-bf02-8e770e412229",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797330414536
+      },
+      {
+        "executionId": "16b7d7eb-1d3c-4029-bf02-8e770e412229",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797330559468
+      }
+    ],
+    "19. Migrar el 100 % de los datos a SQLite": [
+      {
+        "executionId": "16b7d7eb-1d3c-4029-bf02-8e770e412229",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797330559615
+      }
     ]
   }
 }

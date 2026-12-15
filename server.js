@@ -218,6 +218,21 @@ function eliminarDonante(db, id) {
   });
 }
 
+/** Agregados públicos para la portada: sin NIF ni nombres de personas. */
+function leerImpacto(db) {
+  const entidad = db.prepare('SELECT denominacion, domicilio FROM entidad WHERE id = ?').get(1);
+  const { n: totalDonaciones, suma } = db
+    .prepare('SELECT COUNT(*) AS n, COALESCE(SUM(importe), 0) AS suma FROM donaciones')
+    .get();
+  const { n: totalDonantes } = db.prepare('SELECT COUNT(*) AS n FROM donantes').get();
+  return {
+    entidad: { denominacion: entidad?.denominacion ?? '', domicilio: entidad?.domicilio ?? '' },
+    totalDonaciones,
+    totalDonantes,
+    totalRecaudado: aEuros(suma),
+  };
+}
+
 function comprobarSalud(db) {
   try {
     db.prepare('SELECT 1').get();
@@ -279,6 +294,7 @@ function leerCuerpoJson(req) {
  */
 const RUTAS = [
   ['GET', /^\/api\/salud$/, (db) => [200, comprobarSalud(db)]],
+  ['GET', /^\/api\/impacto$/, (db) => [200, leerImpacto(db)]],
   ['GET', /^\/api\/estado$/, (db) => [200, obtenerEstado(db)]],
   ['GET', /^\/api\/entidad$/, (db) => [200, leerEntidad(db)]],
   ['PUT', /^\/api\/entidad$/, (db, _p, c) => [200, guardarEntidad(db, c)], true],

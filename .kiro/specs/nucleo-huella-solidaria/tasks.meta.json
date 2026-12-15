@@ -512,6 +512,11 @@
         "executionId": "278cc956-094a-496e-950b-d489742e0a7b",
         "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
         "timestamp": 1797330074122
+      },
+      {
+        "executionId": "90dfd7d3-63fa-486f-a183-10453c42cc06",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797331953375
       }
     ],
     "19.5 Pruebas con base en memoria: reescribir las pruebas que dependían del almacenamiento anterior y añadir pruebas con `crearServidor(':memory:')` para `crearDonante` y `crearDonacion` (éxito, NIF duplicado, donante inexistente y consentimiento ausente), las restricciones de la base (`UNIQUE`, clave foránea, `CHECK` de importe y forma de pago, borrado en cascada), el sembrado idempotente y `--reset`, y exportar y eliminar donante. Añadir una prueba de rutas no públicas que verifique que `/data/huella.db`, `/server.js` y `/../package.json` (también codificada) devuelven 404, que `/index.html` devuelve 200 y que `DELETE /api/donantes` devuelve 405. Ninguna prueba toca `data/huella.db`.": [

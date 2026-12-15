@@ -1,9 +1,10 @@
 // Página de registro de donaciones: enlaza el formulario con el módulo de dominio.
 
 import { crearDonacion } from '../modulos/donaciones.js';
-import { cargarEstado } from '../modulos/almacenamiento.js';
+import { leerEstado } from '../modulos/almacenamiento.js';
 import { formatearFecha, formatearImporte } from '../modulos/formato.js';
 import { enmascararNif } from '../modulos/donantes.js';
+import { mostrarErrorApi, limpiarAvisos } from '../ui/avisos.js';
 import { limpiarErrores, mostrarErrores } from '../ui/errores.js';
 
 const formulario = document.getElementById('formulario-donacion');
@@ -17,16 +18,6 @@ function hoyComoTexto() {
   const mes = String(f.getMonth() + 1).padStart(2, '0');
   const dia = String(f.getDate()).padStart(2, '0');
   return `${f.getFullYear()}-${mes}-${dia}`;
-}
-
-/** Muestra avisos de almacenamiento como texto. */
-function mostrarAvisos(lista) {
-  avisos.replaceChildren(...lista.map((texto) => {
-    const p = document.createElement('p');
-    p.className = 'mensaje-aviso';
-    p.textContent = texto;
-    return p;
-  }));
 }
 
 /** Rellena el selector de donantes (NIF parcialmente oculto, R5.7). */
@@ -61,7 +52,7 @@ async function alEnviar(evento) {
   }
   limpiarErrores(formulario);
   if (!r.ok) {
-    resultado.textContent = `Error: ${r.aviso}`;
+    mostrarErrorApi(resultado, { estado: r.estado, message: r.aviso }); // no se limpia el formulario
     return;
   }
   const { donacion } = r;
@@ -71,16 +62,24 @@ async function alEnviar(evento) {
 }
 
 async function iniciar() {
-  const { estado, avisos: lista } = await cargarEstado();
-  mostrarAvisos(lista);
+  let estado;
+  try {
+    estado = await leerEstado();
+  } catch (e) {
+    formulario.hidden = true;
+    mostrarErrorApi(avisos, e, iniciar);
+    return;
+  }
+  limpiarAvisos(avisos);
   formulario.elements.fecha.max = hoyComoTexto();
   if (estado.donantes.length === 0) {
     sinDonantes.hidden = false;
     formulario.hidden = true;
     return;
   }
+  formulario.hidden = false;
   rellenarDonantes(estado.donantes);
-  formulario.addEventListener('submit', alEnviar);
 }
 
+formulario.addEventListener('submit', alEnviar);
 iniciar();

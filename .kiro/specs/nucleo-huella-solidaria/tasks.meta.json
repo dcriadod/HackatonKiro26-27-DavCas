@@ -478,6 +478,40 @@
         "executionId": "4f38507d-f2de-4979-994b-d2d7fa574dcd",
         "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
         "timestamp": 1797329624440
+      },
+      {
+        "executionId": "c8addd63-0dc0-4096-b1b8-fa96aaedf943",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797329708750
+      },
+      {
+        "executionId": "c8addd63-0dc0-4096-b1b8-fa96aaedf943",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797329787789
+      }
+    ],
+    "19.3 `src/modulos/almacenamiento.js` asíncrono: reescribirlo como único módulo que llama a la API (`leerEstado`, `guardarEntidad`, alta de donante y de donación, exportar y eliminar donante), con `ErrorApi` (estado, mensaje, errores por campo) y `configurarApi(urlBase)` para las pruebas. Sin `localStorage` ni claves del navegador.": [
+      {
+        "executionId": "278cc956-094a-496e-950b-d489742e0a7b",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797329823972
+      },
+      {
+        "executionId": "278cc956-094a-496e-950b-d489742e0a7b",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797329955246
+      }
+    ],
+    "19.4 Adaptar todas las páginas y módulos de página (`entidad`, `donante-alta`, `donantes`, `donacion-alta`, `donaciones`, `certificado`, `panel` e `index`) y los módulos `entidad.js`, `donantes.js`, `donaciones.js` y `certificado.js` al almacenamiento asíncrono: `await` en lecturas y escrituras, aviso de texto con `role=\"alert\"` y botón «Reintentar» si el servidor no responde, valores del formulario conservados, errores del servidor (409, 404) mostrados junto al campo.": [
+      {
+        "executionId": "278cc956-094a-496e-950b-d489742e0a7b",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797329966087
+      },
+      {
+        "executionId": "278cc956-094a-496e-950b-d489742e0a7b",
+        "chatSessionId": "sess_93d3d533-8676-4fe9-ad89-64d8ebd98f06",
+        "timestamp": 1797330074122
       }
     ]
   }

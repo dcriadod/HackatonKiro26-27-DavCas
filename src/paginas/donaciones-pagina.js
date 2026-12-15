@@ -1,21 +1,11 @@
 // Página de listado de donaciones (R5.2 a R5.7).
 
-import { cargarEstado } from '../modulos/almacenamiento.js';
+import { leerEstado } from '../modulos/almacenamiento.js';
 import { ETIQUETAS_PAGO, ordenarPorFechaDescendente } from '../modulos/donaciones.js';
 import { enmascararNif } from '../modulos/donantes.js';
 import { formatearFecha, formatearImporte } from '../modulos/formato.js';
+import { mostrarErrorApi, limpiarAvisos } from '../ui/avisos.js';
 import { pintarTabla } from '../ui/tablas.js';
-
-/** Muestra avisos de almacenamiento como texto. */
-function mostrarAvisos(lista) {
-  const destino = document.getElementById('avisos');
-  destino.replaceChildren(...lista.map((texto) => {
-    const p = document.createElement('p');
-    p.className = 'mensaje-aviso';
-    p.textContent = texto;
-    return p;
-  }));
-}
 
 /** Crea el enlace «Ver certificado» con contexto para lectores de pantalla. */
 function crearEnlaceCertificado(donacion, donante) {
@@ -43,8 +33,15 @@ function crearColumnas(donantes) {
 }
 
 async function iniciar() {
-  const { estado, avisos } = await cargarEstado();
-  mostrarAvisos(avisos);
+  const avisos = document.getElementById('avisos');
+  let estado;
+  try {
+    estado = await leerEstado();
+  } catch (e) {
+    mostrarErrorApi(avisos, e, iniciar);
+    return;
+  }
+  limpiarAvisos(avisos);
   const donantes = new Map(estado.donantes.map((d) => [d.id, d]));
   pintarTabla(document.getElementById('tabla-donaciones'), {
     titulo: 'Donaciones registradas',

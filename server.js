@@ -7,9 +7,9 @@ import { dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 
-import { validarDonante, normalizarNif, VERSION_POLITICA } from './src/modulos/donantes.js';
-import { validarDonacion } from './src/modulos/donaciones.js';
-import { validarEntidad, normalizarEntidad } from './src/modulos/entidad.js';
+import { validarDonante, normalizarNif, VERSION_POLITICA } from './src/modulos/donantes-validacion.js';
+import { validarDonacion } from './src/modulos/donaciones-validacion.js';
+import { validarEntidad, normalizarEntidad } from './src/modulos/entidad-validacion.js';
 
 const RAIZ = dirname(fileURLToPath(import.meta.url));
 const HOST = '127.0.0.1';

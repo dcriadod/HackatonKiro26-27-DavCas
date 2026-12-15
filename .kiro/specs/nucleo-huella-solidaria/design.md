@@ -1,4 +1,4 @@
-﻿# Diseño: Núcleo de Huella Solidaria
+# Diseño: Núcleo de Huella Solidaria
 
 ## Overview
 

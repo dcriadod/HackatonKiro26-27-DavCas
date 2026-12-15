@@ -1,49 +1,460 @@
 {
   "version": 1,
   "entidad": {
-    "denominacion": "Asociación Huella Solidaria Ficticia",
-    "nif": "G50123454",
-    "domicilio": "Calle Ejemplo 12, 50001 Zaragoza",
+    "denominacion": "Huella Solidaria",
+    "nif": "G50482173",
+    "domicilio": "Calle Ficticia 25, 50001 Zaragoza",
     "acogidaLey49": true
   },
   "donantes": [
     {
       "id": "don-1",
-      "nombre": "Lucía Martínez Gómez",
-      "nif": "12345678Z",
-      "domicilioFiscal": "Calle Falsa 1, 3ºA, 50003 Zaragoza",
-      "consentimiento": { "aceptado": true, "fechaHora": "2025-01-15T10:30:00.000Z", "versionPolitica": "v1.0" }
+      "nombre": "Marta Lasheras Ibáñez",
+      "nif": "40213657C",
+      "domicilioFiscal": "Calle Imaginaria 14, 2ºB, 50001 Zaragoza",
+      "consentimiento": {
+        "aceptado": true,
+        "fechaHora": "2025-01-03T09:00:00.000Z",
+        "versionPolitica": "v1.0"
+      }
     },
     {
       "id": "don-2",
-      "nombre": "Carlos Ruiz Pérez",
-      "nif": "23456789D",
-      "domicilioFiscal": "Avenida Inventada 45, 50008 Zaragoza",
-      "consentimiento": { "aceptado": true, "fechaHora": "2025-02-03T17:05:00.000Z", "versionPolitica": "v1.0" }
+      "nombre": "Joaquín Beltrán Sorolla",
+      "nif": "17382945M",
+      "domicilioFiscal": "Paseo Inventado 33, 50004 Zaragoza",
+      "consentimiento": {
+        "aceptado": true,
+        "fechaHora": "2025-02-04T10:07:00.000Z",
+        "versionPolitica": "v1.0"
+      }
     },
     {
       "id": "don-3",
-      "nombre": "Ferretería Ejemplo S.L.",
-      "nif": "B50987650",
-      "domicilioFiscal": "Polígono Ficticio, nave 7, 50197 Zaragoza",
-      "consentimiento": { "aceptado": true, "fechaHora": "2025-03-10T09:00:00.000Z", "versionPolitica": "v1.0" }
+      "nombre": "Irene Casanova Lobera",
+      "nif": "52967341C",
+      "domicilioFiscal": "Calle del Ejemplo 7, 50010 Zaragoza",
+      "consentimiento": {
+        "aceptado": true,
+        "fechaHora": "2025-03-05T11:14:00.000Z",
+        "versionPolitica": "v1.0"
+      }
     },
     {
       "id": "don-4",
-      "nombre": "Yusuf Demir",
-      "nif": "X1234567L",
-      "domicilioFiscal": "Plaza Imaginaria 8, 50005 Zaragoza",
-      "consentimiento": { "aceptado": true, "fechaHora": "2025-03-22T12:45:00.000Z", "versionPolitica": "v1.0" }
+      "nombre": "Rubén Aranda Pueyo",
+      "nif": "29104768Q",
+      "domicilioFiscal": "Avenida Ficticia 120, 5ºD, 50018 Zaragoza",
+      "consentimiento": {
+        "aceptado": true,
+        "fechaHora": "2025-04-06T12:21:00.000Z",
+        "versionPolitica": "v1.0"
+      }
+    },
+    {
+      "id": "don-5",
+      "nombre": "Pilar Gimeno Tomás",
+      "nif": "36548201M",
+      "domicilioFiscal": "Plaza Soñada 3, 50003 Zaragoza",
+      "consentimiento": {
+        "aceptado": true,
+        "fechaHora": "2025-05-07T13:28:00.000Z",
+        "versionPolitica": "v1.0"
+      }
+    },
+    {
+      "id": "don-6",
+      "nombre": "Hugo Sanz Ferrer",
+      "nif": "61827493C",
+      "domicilioFiscal": "Calle Fantasía 58, 50007 Zaragoza",
+      "consentimiento": {
+        "aceptado": true,
+        "fechaHora": "2025-06-08T14:35:00.000Z",
+        "versionPolitica": "v1.0"
+      }
+    },
+    {
+      "id": "don-7",
+      "nombre": "Nerea Blasco Oliván",
+      "nif": "74019326J",
+      "domicilioFiscal": "Camino Irreal 9, 50012 Zaragoza",
+      "consentimiento": {
+        "aceptado": true,
+        "fechaHora": "2025-07-09T15:42:00.000Z",
+        "versionPolitica": "v1.0"
+      }
+    },
+    {
+      "id": "don-8",
+      "nombre": "Álvaro Mendoza Cortés",
+      "nif": "83650172T",
+      "domicilioFiscal": "Calle Utopía 21, 1ºA, 50015 Zaragoza",
+      "consentimiento": {
+        "aceptado": true,
+        "fechaHora": "2025-08-10T16:49:00.000Z",
+        "versionPolitica": "v1.0"
+      }
+    },
+    {
+      "id": "don-9",
+      "nombre": "Amara Diallo Camara",
+      "nif": "X6284915G",
+      "domicilioFiscal": "Calle Quimera 5, 50002 Zaragoza",
+      "consentimiento": {
+        "aceptado": true,
+        "fechaHora": "2025-09-11T17:56:00.000Z",
+        "versionPolitica": "v1.0"
+      }
+    },
+    {
+      "id": "don-10",
+      "nombre": "Mihai Popescu Radu",
+      "nif": "Y4730162L",
+      "domicilioFiscal": "Avenida Espejismo 77, 50009 Zaragoza",
+      "consentimiento": {
+        "aceptado": true,
+        "fechaHora": "2025-10-12T09:03:00.000Z",
+        "versionPolitica": "v1.0"
+      }
+    },
+    {
+      "id": "don-11",
+      "nombre": "Panadería Cierzo Ficticia S.L.",
+      "nif": "B57319469",
+      "domicilioFiscal": "Polígono Imaginario, nave 12, 50014 Zaragoza",
+      "consentimiento": {
+        "aceptado": true,
+        "fechaHora": "2025-11-13T10:10:00.000Z",
+        "versionPolitica": "v1.0"
+      }
+    },
+    {
+      "id": "don-12",
+      "nombre": "Talleres Moncayo Inventados S.A.",
+      "nif": "A50628742",
+      "domicilioFiscal": "Calle Industria Falsa 40, 50013 Zaragoza",
+      "consentimiento": {
+        "aceptado": true,
+        "fechaHora": "2025-12-14T11:17:00.000Z",
+        "versionPolitica": "v1.0"
+      }
     }
   ],
   "donaciones": [
-    { "id": "dna-1", "donanteId": "don-1", "fecha": "2025-01-15", "importe": 50, "formaPago": "transferencia" },
-    { "id": "dna-2", "donanteId": "don-1", "fecha": "2025-04-02", "importe": 25.5, "formaPago": "bizum" },
-    { "id": "dna-3", "donanteId": "don-2", "fecha": "2025-02-03", "importe": 100, "formaPago": "tarjeta" },
-    { "id": "dna-4", "donanteId": "don-2", "fecha": "2025-06-18", "importe": 40.25, "formaPago": "transferencia" },
-    { "id": "dna-5", "donanteId": "don-3", "fecha": "2025-03-10", "importe": 500, "formaPago": "transferencia" },
-    { "id": "dna-6", "donanteId": "don-3", "fecha": "2025-09-12", "importe": 250, "formaPago": "tarjeta" },
-    { "id": "dna-7", "donanteId": "don-4", "fecha": "2025-03-22", "importe": 15, "formaPago": "efectivo" },
-    { "id": "dna-8", "donanteId": "don-4", "fecha": "2025-05-30", "importe": 30, "formaPago": "bizum" }
+    {
+      "id": "dna-1",
+      "donanteId": "don-1",
+      "fecha": "2025-01-01",
+      "importe": 52,
+      "formaPago": "transferencia"
+    },
+    {
+      "id": "dna-2",
+      "donanteId": "don-2",
+      "fecha": "2025-01-17",
+      "importe": 291,
+      "formaPago": "tarjeta"
+    },
+    {
+      "id": "dna-3",
+      "donanteId": "don-3",
+      "fecha": "2025-02-02",
+      "importe": 49,
+      "formaPago": "bizum"
+    },
+    {
+      "id": "dna-4",
+      "donanteId": "don-4",
+      "fecha": "2025-02-18",
+      "importe": 97,
+      "formaPago": "efectivo"
+    },
+    {
+      "id": "dna-5",
+      "donanteId": "don-5",
+      "fecha": "2025-03-06",
+      "importe": 433.25,
+      "formaPago": "transferencia"
+    },
+    {
+      "id": "dna-6",
+      "donanteId": "don-6",
+      "fecha": "2025-03-22",
+      "importe": 478.5,
+      "formaPago": "tarjeta"
+    },
+    {
+      "id": "dna-7",
+      "donanteId": "don-7",
+      "fecha": "2025-04-07",
+      "importe": 419,
+      "formaPago": "bizum"
+    },
+    {
+      "id": "dna-8",
+      "donanteId": "don-8",
+      "fecha": "2025-04-23",
+      "importe": 88,
+      "formaPago": "efectivo"
+    },
+    {
+      "id": "dna-9",
+      "donanteId": "don-9",
+      "fecha": "2025-05-09",
+      "importe": 381,
+      "formaPago": "transferencia"
+    },
+    {
+      "id": "dna-10",
+      "donanteId": "don-10",
+      "fecha": "2025-05-25",
+      "importe": 318,
+      "formaPago": "tarjeta"
+    },
+    {
+      "id": "dna-11",
+      "donanteId": "don-11",
+      "fecha": "2025-06-10",
+      "importe": 147,
+      "formaPago": "bizum"
+    },
+    {
+      "id": "dna-12",
+      "donanteId": "don-4",
+      "fecha": "2025-06-27",
+      "importe": 99,
+      "formaPago": "efectivo"
+    },
+    {
+      "id": "dna-13",
+      "donanteId": "don-4",
+      "fecha": "2025-07-13",
+      "importe": 350.5,
+      "formaPago": "transferencia"
+    },
+    {
+      "id": "dna-14",
+      "donanteId": "don-6",
+      "fecha": "2025-07-29",
+      "importe": 96,
+      "formaPago": "tarjeta"
+    },
+    {
+      "id": "dna-15",
+      "donanteId": "don-2",
+      "fecha": "2025-08-14",
+      "importe": 271,
+      "formaPago": "bizum"
+    },
+    {
+      "id": "dna-16",
+      "donanteId": "don-1",
+      "fecha": "2025-08-30",
+      "importe": 233.75,
+      "formaPago": "efectivo"
+    },
+    {
+      "id": "dna-17",
+      "donanteId": "don-2",
+      "fecha": "2025-09-15",
+      "importe": 174,
+      "formaPago": "transferencia"
+    },
+    {
+      "id": "dna-18",
+      "donanteId": "don-6",
+      "fecha": "2025-10-01",
+      "importe": 343,
+      "formaPago": "tarjeta"
+    },
+    {
+      "id": "dna-19",
+      "donanteId": "don-1",
+      "fecha": "2025-10-17",
+      "importe": 468,
+      "formaPago": "bizum"
+    },
+    {
+      "id": "dna-20",
+      "donanteId": "don-5",
+      "fecha": "2025-11-02",
+      "importe": 71,
+      "formaPago": "efectivo"
+    },
+    {
+      "id": "dna-21",
+      "donanteId": "don-1",
+      "fecha": "2025-11-18",
+      "importe": 16,
+      "formaPago": "transferencia"
+    },
+    {
+      "id": "dna-22",
+      "donanteId": "don-5",
+      "fecha": "2025-12-04",
+      "importe": 469,
+      "formaPago": "tarjeta"
+    },
+    {
+      "id": "dna-23",
+      "donanteId": "don-3",
+      "fecha": "2025-12-21",
+      "importe": 362,
+      "formaPago": "bizum"
+    },
+    {
+      "id": "dna-24",
+      "donanteId": "don-2",
+      "fecha": "2026-01-06",
+      "importe": 270,
+      "formaPago": "efectivo"
+    },
+    {
+      "id": "dna-25",
+      "donanteId": "don-3",
+      "fecha": "2026-01-22",
+      "importe": 429.5,
+      "formaPago": "transferencia"
+    },
+    {
+      "id": "dna-26",
+      "donanteId": "don-3",
+      "fecha": "2026-02-07",
+      "importe": 327,
+      "formaPago": "tarjeta"
+    },
+    {
+      "id": "dna-27",
+      "donanteId": "don-3",
+      "fecha": "2026-02-23",
+      "importe": 264.5,
+      "formaPago": "bizum"
+    },
+    {
+      "id": "dna-28",
+      "donanteId": "don-2",
+      "fecha": "2026-03-11",
+      "importe": 70,
+      "formaPago": "efectivo"
+    },
+    {
+      "id": "dna-29",
+      "donanteId": "don-1",
+      "fecha": "2026-03-27",
+      "importe": 467,
+      "formaPago": "transferencia"
+    },
+    {
+      "id": "dna-30",
+      "donanteId": "don-5",
+      "fecha": "2026-04-12",
+      "importe": 28.5,
+      "formaPago": "tarjeta"
+    },
+    {
+      "id": "dna-31",
+      "donanteId": "don-1",
+      "fecha": "2026-04-28",
+      "importe": 191,
+      "formaPago": "bizum"
+    },
+    {
+      "id": "dna-32",
+      "donanteId": "don-2",
+      "fecha": "2026-05-14",
+      "importe": 189,
+      "formaPago": "efectivo"
+    },
+    {
+      "id": "dna-33",
+      "donanteId": "don-1",
+      "fecha": "2026-05-30",
+      "importe": 196.75,
+      "formaPago": "transferencia"
+    },
+    {
+      "id": "dna-34",
+      "donanteId": "don-6",
+      "fecha": "2026-06-16",
+      "importe": 116,
+      "formaPago": "tarjeta"
+    },
+    {
+      "id": "dna-35",
+      "donanteId": "don-4",
+      "fecha": "2026-07-02",
+      "importe": 138.25,
+      "formaPago": "bizum"
+    },
+    {
+      "id": "dna-36",
+      "donanteId": "don-2",
+      "fecha": "2026-07-18",
+      "importe": 31.25,
+      "formaPago": "efectivo"
+    },
+    {
+      "id": "dna-37",
+      "donanteId": "don-1",
+      "fecha": "2026-08-03",
+      "importe": 282,
+      "formaPago": "transferencia"
+    },
+    {
+      "id": "dna-38",
+      "donanteId": "don-6",
+      "fecha": "2026-08-19",
+      "importe": 378,
+      "formaPago": "tarjeta"
+    },
+    {
+      "id": "dna-39",
+      "donanteId": "don-1",
+      "fecha": "2026-09-04",
+      "importe": 260,
+      "formaPago": "bizum"
+    },
+    {
+      "id": "dna-40",
+      "donanteId": "don-5",
+      "fecha": "2026-09-20",
+      "importe": 249.5,
+      "formaPago": "efectivo"
+    },
+    {
+      "id": "dna-41",
+      "donanteId": "don-3",
+      "fecha": "2026-10-06",
+      "importe": 157.25,
+      "formaPago": "transferencia"
+    },
+    {
+      "id": "dna-42",
+      "donanteId": "don-6",
+      "fecha": "2026-10-22",
+      "importe": 14,
+      "formaPago": "tarjeta"
+    },
+    {
+      "id": "dna-43",
+      "donanteId": "don-3",
+      "fecha": "2026-11-07",
+      "importe": 164,
+      "formaPago": "bizum"
+    },
+    {
+      "id": "dna-44",
+      "donanteId": "don-5",
+      "fecha": "2026-11-23",
+      "importe": 46,
+      "formaPago": "efectivo"
+    },
+    {
+      "id": "dna-45",
+      "donanteId": "don-1",
+      "fecha": "2026-12-10",
+      "importe": 169,
+      "formaPago": "transferencia"
+    }
   ]
 }

@@ -1,4 +1,4 @@
-﻿# Requirements Document
+# Requirements Document
 
 Feature: Núcleo de Huella Solidaria
 

@@ -1,7 +1,8 @@
 // Página del certificado (?id=dna-N) (R4.1 a R4.11).
 
-import { cargarEstado } from '../modulos/almacenamiento.js';
+import { leerEstado } from '../modulos/almacenamiento.js';
 import { construirCertificado } from '../modulos/certificado.js';
+import { mostrarErrorApi } from '../ui/avisos.js';
 
 /** Crea un elemento con texto (siempre textContent, nunca HTML). */
 function crear(etiqueta, texto, clase) {
@@ -9,11 +10,6 @@ function crear(etiqueta, texto, clase) {
   if (texto !== undefined) el.textContent = texto;
   if (clase) el.className = clase;
   return el;
-}
-
-/** Muestra avisos de almacenamiento como texto. */
-function mostrarAvisos(lista) {
-  document.getElementById('avisos').replaceChildren(...lista.map((t) => crear('p', t, 'mensaje-aviso')));
 }
 
 /** Añade pares término/descripción a una lista de definiciones. */
@@ -85,8 +81,13 @@ function pintarCertificado(c) {
 }
 
 async function iniciar() {
-  const { estado, avisos } = await cargarEstado();
-  mostrarAvisos(avisos);
+  let estado;
+  try {
+    estado = await leerEstado();
+  } catch (e) {
+    mostrarErrorApi(document.getElementById('resultado'), e, iniciar);
+    return;
+  }
   const id = new URLSearchParams(window.location.search).get('id') ?? '';
   const r = construirCertificado(id, estado, new Date());
   if (r.ok) return pintarCertificado(r.certificado);

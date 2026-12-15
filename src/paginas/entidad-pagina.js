@@ -1,21 +1,12 @@
 // Página de la ficha de la entidad: enlaza el formulario con el módulo de dominio.
 
 import { guardarEntidad, leerEntidad, puedeEmitirCertificados } from '../modulos/entidad.js';
+import { mostrarErrorApi, limpiarAvisos } from '../ui/avisos.js';
 import { limpiarErrores, mostrarErrores } from '../ui/errores.js';
 
 const formulario = document.getElementById('formulario-entidad');
 const resultado = document.getElementById('resultado');
 const avisos = document.getElementById('avisos');
-
-/** Muestra avisos de almacenamiento como texto. */
-function mostrarAvisos(lista) {
-  avisos.replaceChildren(...lista.map((texto) => {
-    const p = document.createElement('p');
-    p.className = 'mensaje-aviso';
-    p.textContent = texto;
-    return p;
-  }));
-}
 
 /** Rellena el formulario con los datos de la entidad. */
 function rellenar(entidad) {
@@ -52,14 +43,19 @@ async function alEnviar(evento) {
     return;
   }
   limpiarErrores(formulario);
-  resultado.textContent = r.ok ? textoGuardado(datos) : `Error: ${r.aviso}`;
+  if (r.ok) resultado.textContent = textoGuardado(datos);
+  else mostrarErrorApi(resultado, { estado: r.estado, message: r.aviso }); // no se limpia el formulario
 }
 
 async function iniciar() {
-  const { entidad, avisos: lista } = await leerEntidad();
-  mostrarAvisos(lista);
-  rellenar(entidad);
-  formulario.addEventListener('submit', alEnviar);
+  try {
+    const { entidad } = await leerEntidad();
+    limpiarAvisos(avisos);
+    rellenar(entidad);
+  } catch (e) {
+    mostrarErrorApi(avisos, e, iniciar);
+  }
 }
 
+formulario.addEventListener('submit', alEnviar);
 iniciar();

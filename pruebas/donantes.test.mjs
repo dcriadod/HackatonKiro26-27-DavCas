@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { enmascararNif, validarDonante, normalizarNif } from '../src/modulos/donantes.js';
+import { enmascararNif, validarDonante, normalizarNif } from '../src/modulos/donantes-validacion.js';
 import { validarDocumento } from '../src/modulos/validacion-nif.js';
 
 const LETRAS = 'TRWAGMYFPDXBNJZSQVHLCKE';

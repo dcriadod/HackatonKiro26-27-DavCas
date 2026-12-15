@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { eliminarDonante, exportarDonante, donacionesDeDonante } from '../src/modulos/donantes.js';
+import { eliminarDonante, exportarDonante, donacionesDeDonante } from '../src/modulos/donantes-validacion.js';
 
 // Datos ficticios (M1: portabilidad y supresión)
 const crearEstado = () => ({

@@ -1,22 +1,11 @@
 // Página de alta de donantes: enlaza el formulario con el módulo de dominio.
 
 import { crearDonante } from '../modulos/donantes.js';
-import { cargarEstado } from '../modulos/almacenamiento.js';
+import { mostrarErrorApi } from '../ui/avisos.js';
 import { limpiarErrores, mostrarErrores } from '../ui/errores.js';
 
 const formulario = document.getElementById('formulario-donante');
 const resultado = document.getElementById('resultado');
-const avisos = document.getElementById('avisos');
-
-/** Muestra avisos de almacenamiento como texto. */
-function mostrarAvisos(lista) {
-  avisos.replaceChildren(...lista.map((texto) => {
-    const p = document.createElement('p');
-    p.className = 'mensaje-aviso';
-    p.textContent = texto;
-    return p;
-  }));
-}
 
 /** Lee los valores actuales del formulario. */
 function leerFormulario() {
@@ -38,7 +27,7 @@ async function alEnviar(evento) {
   }
   limpiarErrores(formulario);
   if (!r.ok) {
-    resultado.textContent = `Error: ${r.aviso}`;
+    mostrarErrorApi(resultado, { estado: r.estado, message: r.aviso }); // no se limpia el formulario
     return;
   }
   resultado.textContent = `Donante «${r.donante.nombre}» guardado correctamente.`;
@@ -46,10 +35,4 @@ async function alEnviar(evento) {
   formulario.elements.nombre.focus();
 }
 
-async function iniciar() {
-  const { avisos: lista } = await cargarEstado();
-  mostrarAvisos(lista);
-  formulario.addEventListener('submit', alEnviar);
-}
-
-iniciar();
+formulario.addEventListener('submit', alEnviar);

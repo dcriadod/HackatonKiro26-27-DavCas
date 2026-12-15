@@ -1,7 +1,8 @@
 // Página de listado de donantes (R5.1, R5.3, R5.5 a R5.7) y mejora M1 (exportar y eliminar).
 
-import { cargarEstado, guardarEstado } from '../modulos/almacenamiento.js';
+import { leerEstado } from '../modulos/almacenamiento.js';
 import { eliminarDonante, enmascararNif, exportarDonante } from '../modulos/donantes.js';
+import { mostrarErrorApi } from '../ui/avisos.js';
 import { pintarTabla } from '../ui/tablas.js';
 
 let estadoActual = null;
@@ -38,17 +39,6 @@ const COLUMNAS = [
   { titulo: 'Acciones', valor: crearAcciones },
 ];
 
-/** Muestra avisos de almacenamiento como texto. */
-function mostrarAvisos(lista) {
-  const destino = document.getElementById('avisos');
-  destino.replaceChildren(...lista.map((texto) => {
-    const p = document.createElement('p');
-    p.className = 'mensaje-aviso';
-    p.textContent = texto;
-    return p;
-  }));
-}
-
 /** Muestra un mensaje de texto en la región de estado. */
 function mostrarMensaje(texto, clase = 'mensaje-exito') {
   const p = document.createElement('p');
@@ -67,11 +57,17 @@ function pintarListado() {
 }
 
 /** Descarga un JSON con los datos del donante, generado en el navegador (M1). */
-function descargarDatos(donanteId) {
-  const datos = exportarDonante(donanteId, estadoActual);
+async function descargarDatos(donanteId) {
+  let datos;
+  try {
+    datos = await exportarDonante(donanteId);
+  } catch (e) {
+    mostrarErrorApi(document.getElementById('avisos'), e);
+    return;
+  }
   if (!datos) {
     mostrarMensaje('El donante ya no existe. Se ha actualizado el listado.', 'mensaje-aviso');
-    pintarListado();
+    await recargarListado();
     return;
   }
   const blob = new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' });
@@ -85,7 +81,6 @@ function descargarDatos(donanteId) {
   URL.revokeObjectURL(url);
   mostrarMensaje(`Se han exportado los datos de ${datos.donante.nombre} al fichero donante-${donanteId}.json. Contiene el NIF completo: trátelo con cuidado.`);
 }
-
 function abrirDialogo(donante, boton) {
   const n = estadoActual.donaciones.filter((d) => d.donanteId === donante.id).length;
   donanteEnDialogo = { id: donante.id, nombre: donante.nombre, boton };
@@ -103,21 +98,22 @@ function devolverFoco() {
   else document.getElementById('tabla-donantes').querySelector('button')?.focus();
 }
 
-function confirmarEliminacion() {
+async function confirmarEliminacion() {
   const { id, nombre } = donanteEnDialogo;
-  const r = eliminarDonante(id, estadoActual);
   document.getElementById('dialogo-eliminar').close('confirmado');
-  if (!r.ok) {
-    mostrarMensaje('El donante ya no existe. Se ha actualizado el listado.', 'mensaje-aviso');
-  } else {
-    const g = guardarEstado(r.estado);
-    estadoActual = r.estado;
-    mostrarMensaje(`Se ha eliminado a ${nombre} y ${r.donacionesEliminadas} donación(es).${g.ok ? '' : ' ' + g.aviso}`);
+  try {
+    const r = await eliminarDonante(id);
+    if (r.ok) mostrarMensaje(`Se ha eliminado a ${nombre} y ${r.donacionesEliminadas} donación(es).`);
+    else mostrarMensaje('El donante ya no existe. Se ha actualizado el listado.', 'mensaje-aviso');
+  } catch (e) {
+    // No se da por eliminado nada: el listado queda como estaba.
+    mostrarErrorApi(document.getElementById('avisos'), e);
+    devolverFoco();
+    return;
   }
-  pintarListado();
+  await recargarListado();
   devolverFoco();
 }
-
 function prepararDialogo() {
   const dialogo = document.getElementById('dialogo-eliminar');
   document.getElementById('dialogo-cancelar').addEventListener('click', () => dialogo.close('cancelado'));
@@ -130,12 +126,27 @@ function prepararDialogo() {
   });
 }
 
-async function iniciar() {
-  const { estado, avisos } = await cargarEstado();
-  estadoActual = estado;
-  mostrarAvisos(avisos);
-  prepararDialogo();
+/** Vuelve a leer el estado y repinta el listado (el mensaje de confirmación se conserva). */
+async function recargarListado() {
+  try {
+    estadoActual = await leerEstado();
+  } catch (e) {
+    mostrarErrorApi(document.getElementById('avisos'), e, iniciar);
+    return;
+  }
   pintarListado();
 }
 
+async function iniciar() {
+  try {
+    estadoActual = await leerEstado();
+  } catch (e) {
+    mostrarErrorApi(document.getElementById('avisos'), e, iniciar);
+    return;
+  }
+  document.getElementById('avisos').replaceChildren();
+  pintarListado();
+}
+
+prepararDialogo();
 iniciar();

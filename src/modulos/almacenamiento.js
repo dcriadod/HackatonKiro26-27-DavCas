@@ -1,174 +1,85 @@
-// Almacenamiento: único módulo que usa localStorage y fetch.
-// Sin DOM ni dependencias; se puede importar desde Node.
+// Almacenamiento: único módulo del frontend que llama a la API (fetch).
+// No guarda nada en el navegador (ni localStorage, ni sessionStorage, ni cookies).
+// Los importes viajan en euros; el servidor los guarda en céntimos.
 
-export const CLAVE = 'huellaSolidaria.v1';
-const URL_DATOS_INICIALES = new URL('../../data/donaciones.json', import.meta.url);
-
-export const AVISO_SIN_ALMACENAMIENTO =
-  'No se puede usar el almacenamiento del navegador. Los datos se mantendrán solo durante esta sesión y se perderán al cerrar o recargar la página.';
-export const AVISO_SIN_DATOS_INICIALES =
-  'No se han podido cargar los datos iniciales de ejemplo. Se empieza con datos vacíos.';
-export const AVISO_DATOS_CORRUPTOS =
-  'Los datos guardados están dañados y no se han podido leer. No se ha borrado nada. Puede restaurar los datos iniciales, lo que sustituirá los datos guardados.';
-
-let almacenInyectado; // undefined = usar globalThis.localStorage
-let memoria = null; // copia en memoria del estado
-let avisoAlmacenamiento = '';
-let corruptoPendiente = false;
-
-/** Solo para pruebas: sustituye localStorage (objeto con getItem/setItem) o null para simular que no existe. */
-export function configurarAlmacen(almacen) {
-  almacenInyectado = almacen;
-  memoria = null;
-  avisoAlmacenamiento = '';
-  corruptoPendiente = false;
-}
-
-function obtenerAlmacen() {
-  try {
-    const a = almacenInyectado !== undefined ? almacenInyectado : globalThis.localStorage;
-    if (!a) return null;
-    const sonda = CLAVE + '.sonda';
-    a.setItem(sonda, '1');
-    a.removeItem?.(sonda);
-    return a;
-  } catch {
-    return null;
+/** Error de la API: `estado` es el código HTTP, o 0 si no hay red o la respuesta no es válida. */
+export class ErrorApi extends Error {
+  constructor(estado, mensaje, errores) {
+    super(mensaje);
+    this.name = 'ErrorApi';
+    this.estado = estado;
+    if (errores) this.errores = errores;
   }
 }
 
-export function estadoVacio() {
-  return {
-    version: 1,
-    entidad: { denominacion: '', nif: '', domicilio: '', acogidaLey49: false },
-    donantes: [],
-    donaciones: [],
-  };
+export const MENSAJE_SIN_RED =
+  'No se ha podido conectar con el servidor. Compruebe que la aplicación está en marcha e inténtelo de nuevo.';
+export const MENSAJE_RESPUESTA_INVALIDA = 'El servidor ha devuelto una respuesta que no se puede interpretar.';
+const MENSAJE_GENERICO = 'El servidor no ha podido completar la operación.';
+
+let urlBase = '';
+
+/** Solo para pruebas: prefijo de las rutas (p. ej. 'http://127.0.0.1:3456'). Por defecto, rutas `/api/...`. */
+export function configurarApi(nuevaUrlBase = '') {
+  urlBase = String(nuevaUrlBase ?? '').replace(/\/+$/, '');
 }
 
-function esEstadoValido(e) {
-  return (
-    e !== null &&
-    typeof e === 'object' &&
-    e.version === 1 &&
-    Array.isArray(e.donantes) &&
-    Array.isArray(e.donaciones) &&
-    e.entidad !== null &&
-    typeof e.entidad === 'object'
-  );
-}
-
-async function leerDatosIniciales() {
-  try {
-    const r = await fetch(URL_DATOS_INICIALES);
-    if (!r.ok) return null;
-    const datos = await r.json();
-    return esEstadoValido(datos) ? datos : null;
-  } catch {
-    return null;
+/** Hace la petición y devuelve el JSON, o lanza ErrorApi. */
+async function peticion(metodo, ruta, cuerpo) {
+  const opciones = { method: metodo, headers: { Accept: 'application/json' } };
+  if (cuerpo !== undefined) {
+    opciones.headers['Content-Type'] = 'application/json';
+    opciones.body = JSON.stringify(cuerpo);
   }
+
+  let respuesta;
+  try {
+    respuesta = await fetch(urlBase + ruta, opciones);
+  } catch {
+    throw new ErrorApi(0, MENSAJE_SIN_RED);
+  }
+
+  let datos;
+  try {
+    datos = await respuesta.json();
+  } catch {
+    throw new ErrorApi(respuesta.ok ? 0 : respuesta.status || 0, MENSAJE_RESPUESTA_INVALIDA);
+  }
+
+  if (!respuesta.ok) {
+    const mensaje = typeof datos?.error === 'string' && datos.error ? datos.error : MENSAJE_GENERICO;
+    const errores = datos?.errores && typeof datos.errores === 'object' ? datos.errores : undefined;
+    throw new ErrorApi(respuesta.status, mensaje, errores);
+  }
+  return datos;
 }
+
+const idEnRuta = (id) => encodeURIComponent(String(id ?? ''));
+
+/** Lee entidad, donantes y donaciones: `{ entidad, donantes, donaciones }`. */
+export const leerEstado = () => peticion('GET', '/api/estado');
+
+/** Guarda la ficha de la entidad y devuelve la ficha guardada. */
+export const guardarEntidad = (entidad) => peticion('PUT', '/api/entidad', entidad);
+
+/** Crea un donante. Lanza ErrorApi con `errores` por campo (400) o 409 si el NIF ya existe. */
+export const crearDonanteApi = (datos) => peticion('POST', '/api/donantes', datos);
+
+/** Crea una donación (importe en euros). Lanza ErrorApi con `errores` (400) o 404 si el donante no existe. */
+export const crearDonacionApi = (datos) => peticion('POST', '/api/donaciones', datos);
+
+/** Devuelve `{ donante, donaciones, exportadoEn }` de un donante. */
+export const exportarDonanteApi = (id) => peticion('GET', `/api/donantes/${idEnRuta(id)}/exportacion`);
+
+/** Elimina un donante y sus donaciones. Devuelve `{ donacionesEliminadas }`. */
+export const eliminarDonanteApi = (id) => peticion('DELETE', `/api/donantes/${idEnRuta(id)}`);
 
 /**
- * Carga el estado. Devuelve { estado, avisos: string[], corrupto: boolean }.
- * - Sin clave: carga data/donaciones.json y lo guarda (R3.10). Si falla, estado vacío y aviso (R3.11).
- * - Sin localStorage: estado en memoria y aviso (R7.10).
- * - JSON corrupto: aviso y estado vacío en memoria; no se borra nada (ver restaurarDatosIniciales).
+ * Convierte un ErrorApi en `{ ok: false, errores, aviso }` para los módulos de dominio.
+ * Con errores por campo, `aviso` queda vacío; si no, `aviso` lleva el mensaje. Otros errores se relanzan.
  */
-export async function cargarEstado() {
-  const avisos = [];
-  const almacen = obtenerAlmacen();
-  avisoAlmacenamiento = almacen ? '' : AVISO_SIN_ALMACENAMIENTO;
-  if (!almacen) avisos.push(AVISO_SIN_ALMACENAMIENTO);
-  corruptoPendiente = false;
-
-  if (memoria && !almacen) return { estado: memoria, avisos, corrupto: false };
-
-  const crudo = almacen ? almacen.getItem(CLAVE) : null;
-  if (crudo !== null && crudo !== undefined) {
-    try {
-      const estado = JSON.parse(crudo);
-      if (!esEstadoValido(estado)) throw new Error('formato');
-      memoria = estado;
-      return { estado, avisos, corrupto: false };
-    } catch {
-      corruptoPendiente = true;
-      memoria = estadoVacio();
-      avisos.push(AVISO_DATOS_CORRUPTOS);
-      return { estado: memoria, avisos, corrupto: true };
-    }
-  }
-
-  // Primer arranque
-  let estado = await leerDatosIniciales();
-  if (!estado) {
-    estado = estadoVacio();
-    avisos.push(AVISO_SIN_DATOS_INICIALES);
-  }
-  memoria = estado;
-  if (almacen) guardarEstado(estado);
-  return { estado, avisos, corrupto: false };
+export function resultadoDeError(e) {
+  if (!(e instanceof ErrorApi)) throw e;
+  const errores = e.errores ?? {};
+  return { ok: false, errores, aviso: Object.keys(errores).length ? '' : e.message, estado: e.estado };
 }
-
-/** Guarda el estado. Devuelve { ok, aviso? }. En memoria si no hay localStorage. */
-export function guardarEstado(estado) {
-  if (corruptoPendiente) {
-    return {
-      ok: false,
-      aviso: 'No se guardan cambios mientras los datos guardados dañados no se restauren, para no sobrescribirlos.',
-    };
-  }
-  memoria = estado;
-  const almacen = obtenerAlmacen();
-  if (!almacen) {
-    avisoAlmacenamiento = AVISO_SIN_ALMACENAMIENTO;
-    return { ok: false, aviso: AVISO_SIN_ALMACENAMIENTO };
-  }
-  try {
-    almacen.setItem(CLAVE, JSON.stringify(estado));
-    return { ok: true };
-  } catch {
-    avisoAlmacenamiento = 'No se han podido guardar los datos (almacenamiento lleno o bloqueado). Se mantienen solo durante esta sesión.';
-    return { ok: false, aviso: avisoAlmacenamiento };
-  }
-}
-
-/** Aviso vigente sobre el almacenamiento ('' si todo va bien). */
-export function obtenerAvisoAlmacenamiento() {
-  return avisoAlmacenamiento;
-}
-
-/**
- * Restaura los datos iniciales sustituyendo los guardados.
- * Solo actúa si confirmado === true; si no, no cambia nada.
- */
-export async function restaurarDatosIniciales(confirmado) {
-  if (confirmado !== true) {
-    return { restaurado: false, estado: memoria ?? estadoVacio(), avisos: [] };
-  }
-  const avisos = [];
-  let estado = await leerDatosIniciales();
-  if (!estado) {
-    estado = estadoVacio();
-    avisos.push(AVISO_SIN_DATOS_INICIALES);
-  }
-  corruptoPendiente = false;
-  memoria = estado;
-  const r = guardarEstado(estado);
-  if (!r.ok && r.aviso) avisos.push(r.aviso);
-  return { restaurado: true, estado, avisos };
-}
-
-/** Siguiente id libre: prefijo 'don' o 'dna' → 'don-<n>' / 'dna-<n>'. */
-export function generarId(estado, prefijo) {
-  const lista = prefijo === 'don' ? estado.donantes : estado.donaciones;
-  let max = 0;
-  for (const el of lista) {
-    const m = new RegExp('^' + prefijo + '-(\\d+)$').exec(el?.id ?? '');
-    if (m) max = Math.max(max, Number(m[1]));
-  }
-  return `${prefijo}-${max + 1}`;
-}
-
-export const generarIdDonante = (estado) => generarId(estado, 'don');
-export const generarIdDonacion = (estado) => generarId(estado, 'dna');

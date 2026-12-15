@@ -1,4 +1,4 @@
-﻿// Siembra la base SQLite con los datos ficticios de data/donaciones.json.
+// Siembra la base SQLite con los datos ficticios de data/donaciones.json.
 //
 // Uso:
 //   node scripts/sembrar.mjs           carga la semilla (idempotente, no pisa datos existentes)
@@ -11,9 +11,9 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { ESQUEMA, abrirBd } from '../server.js';
-import { validarEntidad, normalizarEntidad } from '../src/modulos/entidad.js';
-import { validarDonante, normalizarNif } from '../src/modulos/donantes.js';
-import { validarDonacion } from '../src/modulos/donaciones.js';
+import { validarEntidad, normalizarEntidad } from '../src/modulos/entidad-validacion.js';
+import { validarDonante, normalizarNif } from '../src/modulos/donantes-validacion.js';
+import { validarDonacion } from '../src/modulos/donaciones-validacion.js';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RUTA_BD = resolve(RAIZ, 'data', 'huella.db');

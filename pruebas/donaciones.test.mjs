@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validarDonacion, ordenarPorFechaDescendente, FORMAS_PAGO } from '../src/modulos/donaciones.js';
+import { validarDonacion, ordenarPorFechaDescendente, FORMAS_PAGO } from '../src/modulos/donaciones-validacion.js';
 import { formatearImporte, formatearFecha } from '../src/modulos/formato.js';
 
 const DONANTES = [{ id: 'don-1' }];

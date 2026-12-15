@@ -172,3 +172,12 @@ export function generarId(estado, prefijo) {
 
 export const generarIdDonante = (estado) => generarId(estado, 'don');
 export const generarIdDonacion = (estado) => generarId(estado, 'dna');
+
+/**
+ * Estado actual para las páginas de listado, alta y certificado.
+ * Carga (o inicializa con data/donaciones.json) y devuelve solo el estado.
+ */
+export async function leerEstado() {
+  const { estado } = await cargarEstado();
+  return estado;
+}

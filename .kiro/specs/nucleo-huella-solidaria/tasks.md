@@ -24,7 +24,7 @@ Presupuesto orientativo: preparación 20 min, dominio 45 min, páginas 65 min, c
   - [x] 2.3 `data/donaciones.json`: 3 a 5 donantes y unas 8 donaciones ficticias, con NIF inventados con letra de control válida y la entidad ficticia con domicilio.
     - Requisitos: R3.10, R7.8.
 
-- [ ] 3. Validación de NIF, NIE y CIF
+- [x] 3. Validación de NIF, NIE y CIF
   - Crear `src/modulos/validacion-nif.js` con `validarDocumento(texto)`: formato, letra de control módulo 23 para NIF y NIE, dígito de control para CIF; admitir minúsculas y espacios.
   - Escribir pruebas con casos válidos e inválidos en `pruebas/`.
   - Requisitos: R1.4, R2.6, R2.7. Diseño: Components and Interfaces (interfaces principales) y Testing Strategy.

@@ -11,6 +11,16 @@
         "executionId": "923f123d-cb74-4aaf-97bb-129a310fdf7a",
         "chatSessionId": "sess_0620b39a-8769-42ba-89b3-84a019e3bb4b",
         "timestamp": 1797326273779
+      },
+      {
+        "executionId": "b495bbe5-13e6-4adb-a45b-3220882d9276",
+        "chatSessionId": "sess_f87f1704-d55d-4374-870b-aca4e535e2d6",
+        "timestamp": 1797326896295
+      },
+      {
+        "executionId": "b495bbe5-13e6-4adb-a45b-3220882d9276",
+        "chatSessionId": "sess_f87f1704-d55d-4374-870b-aca4e535e2d6",
+        "timestamp": 1797327021078
       }
     ],
     "2.1 `src/modulos/almacenamiento.js`: lectura y escritura de la clave `huellaSolidaria.v1`, carga inicial desde `data/donaciones.json` con `new URL(..., import.meta.url)`, generación de identificadores, aviso si `localStorage` no está disponible o los datos están corruptos.": [
@@ -23,6 +33,16 @@
         "executionId": "923f123d-cb74-4aaf-97bb-129a310fdf7a",
         "chatSessionId": "sess_0620b39a-8769-42ba-89b3-84a019e3bb4b",
         "timestamp": 1797326330273
+      },
+      {
+        "executionId": "b495bbe5-13e6-4adb-a45b-3220882d9276",
+        "chatSessionId": "sess_f87f1704-d55d-4374-870b-aca4e535e2d6",
+        "timestamp": 1797326901310
+      },
+      {
+        "executionId": "b495bbe5-13e6-4adb-a45b-3220882d9276",
+        "chatSessionId": "sess_f87f1704-d55d-4374-870b-aca4e535e2d6",
+        "timestamp": 1797327022089
       }
     ],
     "2.2 `src/modulos/formato.js`: importe en euros (`1.250,50 €`) y fecha en español.": [
@@ -35,6 +55,16 @@
         "executionId": "923f123d-cb74-4aaf-97bb-129a310fdf7a",
         "chatSessionId": "sess_0620b39a-8769-42ba-89b3-84a019e3bb4b",
         "timestamp": 1797326331114
+      },
+      {
+        "executionId": "b495bbe5-13e6-4adb-a45b-3220882d9276",
+        "chatSessionId": "sess_f87f1704-d55d-4374-870b-aca4e535e2d6",
+        "timestamp": 1797326902118
+      },
+      {
+        "executionId": "b495bbe5-13e6-4adb-a45b-3220882d9276",
+        "chatSessionId": "sess_f87f1704-d55d-4374-870b-aca4e535e2d6",
+        "timestamp": 1797327022880
       }
     ],
     "2.3 `data/donaciones.json`: 3 a 5 donantes y unas 8 donaciones ficticias, con NIF inventados con letra de control válida y la entidad ficticia con domicilio.": [
@@ -47,6 +77,16 @@
         "executionId": "923f123d-cb74-4aaf-97bb-129a310fdf7a",
         "chatSessionId": "sess_0620b39a-8769-42ba-89b3-84a019e3bb4b",
         "timestamp": 1797326331850
+      },
+      {
+        "executionId": "b495bbe5-13e6-4adb-a45b-3220882d9276",
+        "chatSessionId": "sess_f87f1704-d55d-4374-870b-aca4e535e2d6",
+        "timestamp": 1797326902742
+      },
+      {
+        "executionId": "b495bbe5-13e6-4adb-a45b-3220882d9276",
+        "chatSessionId": "sess_f87f1704-d55d-4374-870b-aca4e535e2d6",
+        "timestamp": 1797327023906
       }
     ],
     "2. Crear los módulos base del dominio": [
@@ -54,6 +94,53 @@
         "executionId": "923f123d-cb74-4aaf-97bb-129a310fdf7a",
         "chatSessionId": "sess_0620b39a-8769-42ba-89b3-84a019e3bb4b",
         "timestamp": 1797326331902
+      }
+    ],
+    "3. Validación de NIF, NIE y CIF": [
+      {
+        "executionId": "0d7ec766-8fee-4832-9adb-1fa970b03de8",
+        "chatSessionId": "sess_f87f1704-d55d-4374-870b-aca4e535e2d6",
+        "timestamp": 1797326684868
+      },
+      {
+        "executionId": "0d7ec766-8fee-4832-9adb-1fa970b03de8",
+        "chatSessionId": "sess_f87f1704-d55d-4374-870b-aca4e535e2d6",
+        "timestamp": 1797326733289
+      },
+      {
+        "executionId": "b495bbe5-13e6-4adb-a45b-3220882d9276",
+        "chatSessionId": "sess_f87f1704-d55d-4374-870b-aca4e535e2d6",
+        "timestamp": 1797326898674
+      },
+      {
+        "executionId": "b495bbe5-13e6-4adb-a45b-3220882d9276",
+        "chatSessionId": "sess_f87f1704-d55d-4374-870b-aca4e535e2d6",
+        "timestamp": 1797327024399
+      },
+      {
+        "executionId": "aa895ea2-2701-4308-ac87-2f50804dda10",
+        "chatSessionId": "sess_9f2a09f1-fd3f-4b89-b4fd-afb40a56f24e",
+        "timestamp": 1797327261110
+      },
+      {
+        "executionId": "54d5d38f-bcee-4da1-a986-60fc06b5b259",
+        "chatSessionId": "sess_9f2a09f1-fd3f-4b89-b4fd-afb40a56f24e",
+        "timestamp": 1797327557066
+      },
+      {
+        "executionId": "d0ac375a-bbe7-459e-b655-af709a5269d1",
+        "chatSessionId": "sess_9f2a09f1-fd3f-4b89-b4fd-afb40a56f24e",
+        "timestamp": 1797327633277
+      },
+      {
+        "executionId": "68eb7bee-4133-4b04-b566-fe10c9e5cc28",
+        "chatSessionId": "sess_9f2a09f1-fd3f-4b89-b4fd-afb40a56f24e",
+        "timestamp": 1797327788786
+      },
+      {
+        "executionId": "68eb7bee-4133-4b04-b566-fe10c9e5cc28",
+        "chatSessionId": "sess_9f2a09f1-fd3f-4b89-b4fd-afb40a56f24e",
+        "timestamp": 1797327807241
       }
     ]
   }

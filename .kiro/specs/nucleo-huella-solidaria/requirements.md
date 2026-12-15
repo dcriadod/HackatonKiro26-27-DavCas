@@ -1,14 +1,16 @@
-# Requisitos: Núcleo de Huella Solidaria
+﻿# Requirements Document
 
-## Introducción
+Feature: Núcleo de Huella Solidaria
+
+## Introduction
 Núcleo funcional del prototipo "Huella Solidaria", app de una ONG ficticia de protección animal (Zaragoza). Permite registrar donantes y donaciones en dinero y emitir un certificado imprimible por donación, conforme al art. 24 de la Ley 49/2002. Se desarrolla en 3 horas con HTML, CSS y JavaScript sin dependencias ni backend. Los datos se guardan en `localStorage` y se inicializan desde `data/donaciones.json`.
 
 Se aplican de forma transversal los ficheros de steering `producto.md`, `accesibilidad-responsive.md`, `proteccion-datos.md` y `certificado.md`.
 
-## Fuera del núcleo
+### Fuera del núcleo
 Certificado anual, generación de PDF, donaciones periódicas, simulador de IRPF y modelo 182.
 
-## Prioridad y orden sugerido
+### Prioridad y orden sugerido
 | Orden | Requisito | Prioridad | Tiempo estimado |
 |-------|-----------|-----------|-----------------|
 | 1 | R1 Ficha de la entidad | Alta | 15 min |
@@ -19,13 +21,28 @@ Certificado anual, generación de PDF, donaciones periódicas, simulador de IRPF
 | 6 | R6 Páginas | Media | 30 min |
 | 7 | R7 Transversales | Alta | Continuo |
 
----
+## Glossary
 
-## R1. Ficha de la entidad
+- **Huella Solidaria**: prototipo web de una ONG ficticia de protección animal con sede en Zaragoza.
+- **Entidad**: la ONG donataria que emite los certificados. Tiene denominación, NIF, domicilio y una indicación de si está acogida a la Ley 49/2002.
+- **Persona gestora**: persona de la ONG que usa la aplicación para registrar donantes y donaciones y emitir certificados.
+- **Donante**: persona física o jurídica que realiza una donación. Se identifica con nombre y apellidos o razón social, NIF/NIE/CIF y domicilio fiscal.
+- **Donación**: aportación en dinero de un donante, con fecha, importe positivo y forma de pago (transferencia, tarjeta, bizum o efectivo).
+- **Certificado**: documento imprimible de una donación individual con el contenido del art. 24 de la Ley 49/2002.
+- **Ley 49/2002**: Ley 49/2002, de régimen fiscal de las entidades sin fines lucrativos y de los incentivos fiscales al mecenazgo.
+- **NIF, NIE, CIF**: documentos de identificación fiscal de personas físicas españolas, extranjeras y jurídicas.
+- **NIF parcialmente oculto**: NIF en el que solo se ven los 3 últimos caracteres (por ejemplo, `*****23T`).
+- **Consentimiento RGPD**: casilla, sin marcar por defecto, con la que el donante acepta el tratamiento de sus datos.
+- **localStorage**: almacenamiento del navegador donde se guardan los datos de la aplicación.
+- **Sistema**: la aplicación web Huella Solidaria.
 
-**Historia de usuario:** Como persona gestora de la ONG, quiero registrar la denominación, el NIF y la acogida al régimen de la Ley 49/2002, para que aparezcan en los certificados.
+## Requirements
 
-**Criterios de aceptación**
+### Requirement 1: Ficha de la entidad
+
+**User Story:** Como persona gestora de la ONG, quiero registrar la denominación, el NIF y la acogida al régimen de la Ley 49/2002, para que aparezcan en los certificados.
+
+#### Acceptance Criteria
 1. WHEN la persona gestora abre la ficha de la entidad por primera vez THEN el sistema SHALL mostrar los datos de la entidad ficticia cargados por defecto (denominación, NIF y acogida al régimen).
 2. WHEN la persona gestora guarda la ficha con denominación y NIF válidos THEN el sistema SHALL almacenarlos en `localStorage` y confirmar el guardado con un mensaje de texto.
 3. IF la denominación está vacía THEN el sistema SHALL mostrar un error de texto vinculado al campo y no guardar.
@@ -33,11 +50,11 @@ Certificado anual, generación de PDF, donaciones periódicas, simulador de IRPF
 5. WHEN la persona gestora marca la casilla «Entidad acogida al régimen de la Ley 49/2002» THEN el sistema SHALL guardar ese valor y permitir emitir certificados.
 6. IF la entidad no está acogida al régimen THEN el sistema SHALL impedir emitir certificados e indicar el motivo en texto.
 
-## R2. Alta de donantes
+### Requirement 2: Alta de donantes
 
-**Historia de usuario:** Como persona gestora, quiero dar de alta donantes con sus datos fiscales y su consentimiento, para poder asociarles donaciones y certificados.
+**User Story:** Como persona gestora, quiero dar de alta donantes con sus datos fiscales y su consentimiento, para poder asociarles donaciones y certificados.
 
-**Criterios de aceptación**
+#### Acceptance Criteria
 1. WHEN la persona gestora abre el formulario de alta THEN el sistema SHALL mostrar los campos: nombre y apellidos o razón social, NIF/NIE/CIF, domicilio fiscal, y la casilla de consentimiento sin marcar.
 2. WHEN se muestra el formulario THEN el sistema SHALL incluir antes del botón de envío la información básica de protección de datos con enlace a la política de privacidad.
 3. WHEN la persona gestora envía el formulario con todos los datos válidos y el consentimiento marcado THEN el sistema SHALL guardar el donante con un identificador único y mostrar confirmación en texto.
@@ -50,11 +67,11 @@ Certificado anual, generación de PDF, donaciones periódicas, simulador de IRPF
 10. WHEN el formulario tiene errores THEN el sistema SHALL mantener los valores introducidos y llevar el foco al primer campo con error.
 11. WHEN el sistema guarda un donante THEN SHALL registrar la fecha y hora del consentimiento.
 
-## R3. Registro de donaciones en dinero
+### Requirement 3: Registro de donaciones en dinero
 
-**Historia de usuario:** Como persona gestora, quiero registrar una donación en dinero asociada a un donante, para poder emitir su certificado.
+**User Story:** Como persona gestora, quiero registrar una donación en dinero asociada a un donante, para poder emitir su certificado.
 
-**Criterios de aceptación**
+#### Acceptance Criteria
 1. WHEN la persona gestora abre el formulario de donación THEN el sistema SHALL mostrar: donante (lista de donantes registrados), fecha, importe y forma de pago (transferencia, tarjeta, bizum, efectivo).
 2. WHEN la persona gestora envía una donación con todos los datos válidos THEN el sistema SHALL guardarla con un identificador único, asociada al donante, y mostrar confirmación en texto.
 3. IF no hay donantes registrados THEN el sistema SHALL indicarlo en texto y ofrecer un enlace al alta de donantes.
@@ -67,11 +84,11 @@ Certificado anual, generación de PDF, donaciones periódicas, simulador de IRPF
 10. WHEN se carga la aplicación por primera vez THEN el sistema SHALL inicializar donantes y donaciones desde `data/donaciones.json`, solo con datos ficticios.
 11. IF `data/donaciones.json` no se puede cargar THEN el sistema SHALL continuar con datos vacíos y mostrar un aviso en texto.
 
-## R4. Certificado individual de una donación
+### Requirement 4: Certificado individual de una donación
 
-**Historia de usuario:** Como persona gestora, quiero emitir e imprimir el certificado de una donación, para entregarlo al donante y que pueda aplicar la deducción del IRPF.
+**User Story:** Como persona gestora, quiero emitir e imprimir el certificado de una donación, para entregarlo al donante y que pueda aplicar la deducción del IRPF.
 
-**Criterios de aceptación**
+#### Acceptance Criteria
 1. WHEN la persona gestora pulsa «Ver certificado» en una donación THEN el sistema SHALL mostrar el certificado de esa donación.
 2. WHEN se muestra el certificado THEN el sistema SHALL incluir: denominación y NIF de la entidad; nombre o razón social, NIF y domicilio fiscal del donante; importe y fecha de la donación; forma de pago; y fecha de emisión.
 3. WHEN se muestra el certificado THEN el sistema SHALL incluir la mención de que la entidad está incluida entre las beneficiarias del mecenazgo según la Ley 49/2002.
@@ -84,11 +101,11 @@ Certificado anual, generación de PDF, donaciones periódicas, simulador de IRPF
 10. WHEN el certificado se muestra THEN el sistema SHALL mostrar el NIF del donante completo.
 11. IF el identificador de donación de la URL no existe THEN el sistema SHALL mostrar un mensaje de error en texto y un enlace de vuelta al panel.
 
-## R5. Listados de donantes y donaciones
+### Requirement 5: Listados de donantes y donaciones
 
-**Historia de usuario:** Como persona gestora, quiero consultar los donantes y las donaciones registrados sin exponer los NIF completos, para reducir la exposición de datos personales.
+**User Story:** Como persona gestora, quiero consultar los donantes y las donaciones registrados sin exponer los NIF completos, para reducir la exposición de datos personales.
 
-**Criterios de aceptación**
+#### Acceptance Criteria
 1. WHEN la persona gestora abre el listado de donantes THEN el sistema SHALL mostrar una tabla con nombre o razón social y NIF parcialmente oculto (solo los 3 últimos caracteres visibles, p. ej. `*****23T`).
 2. WHEN la persona gestora abre el listado de donaciones THEN el sistema SHALL mostrar una tabla con fecha, donante, NIF parcialmente oculto, importe, forma de pago y acción «Ver certificado».
 3. WHEN una tabla no tiene registros THEN el sistema SHALL mostrar un mensaje de texto indicando que no hay datos.
@@ -97,11 +114,11 @@ Certificado anual, generación de PDF, donaciones periódicas, simulador de IRPF
 6. WHEN se muestra cada tabla THEN el sistema SHALL incluir `<caption>` y `<th scope="col">`.
 7. WHEN se muestran los listados THEN el sistema SHALL NOT mostrar el NIF completo en ningún listado.
 
-## R6. Páginas
+### Requirement 6: Páginas
 
-**Historia de usuario:** Como persona usuaria, quiero navegar por las páginas de la aplicación, para conocer la ONG, gestionar los datos y consultar la información legal.
+**User Story:** Como persona usuaria, quiero navegar por las páginas de la aplicación, para conocer la ONG, gestionar los datos y consultar la información legal.
 
-**Criterios de aceptación**
+#### Acceptance Criteria
 1. WHEN se abre la página de inicio THEN el sistema SHALL presentar la ONG (misión, actividad en Zaragoza) y un enlace al panel de gestión, sin formulario ni pasarela de pago.
 2. WHEN se abre el panel de gestión THEN el sistema SHALL dar acceso a: ficha de la entidad, alta de donantes, registro de donaciones, listado de donantes y listado de donaciones.
 3. WHEN se abre la página de aviso legal THEN el sistema SHALL mostrar denominación, NIF y datos de contacto de la entidad y un aviso de texto orientativo.
@@ -110,11 +127,11 @@ Certificado anual, generación de PDF, donaciones periódicas, simulador de IRPF
 6. WHEN se abre cualquier página THEN el sistema SHALL mostrar un menú de navegación entre inicio y panel de gestión.
 7. WHEN se abre cualquier página THEN el sistema SHALL funcionar sin conexión a servicios externos.
 
-## R7. Requisitos transversales
+### Requirement 7: Requisitos transversales
 
-**Historia de usuario:** Como persona usuaria, quiero que la aplicación sea accesible, usable en móvil y respete la protección de datos, para poder usarla sin barreras.
+**User Story:** Como persona usuaria, quiero que la aplicación sea accesible, usable en móvil y respete la protección de datos, para poder usarla sin barreras.
 
-**Criterios de aceptación**
+#### Acceptance Criteria
 1. WHEN se abre cualquier página THEN el sistema SHALL usar `lang="es"`, un único `<h1>` y encabezados ordenados.
 2. WHEN se navega solo con teclado THEN el sistema SHALL mostrar foco visible y ofrecer el enlace «Saltar al contenido» como primer elemento enfocable.
 3. WHEN se muestra texto THEN el sistema SHALL cumplir contraste 4,5:1 y SHALL NOT usar el naranja como color de texto sobre crema.

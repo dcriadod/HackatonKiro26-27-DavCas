@@ -4,26 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Certificado de donación · Huella Solidaria</title>
+  <meta name="theme-color" content="#1F4D3A">
+  <link rel="icon" type="image/svg+xml" href="../../images/logo.svg">
   <link rel="stylesheet" href="../estilos/base.css">
   <link rel="stylesheet" href="../estilos/componentes.css">
+  <link rel="stylesheet" href="../estilos/tema.css">
   <link rel="stylesheet" href="../estilos/impresion.css">
 </head>
-<body>
+<body class="pagina-certificado">
   <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
 
   <header class="cabecera">
-    <p class="marca">Huella Solidaria</p>
-    <nav class="nav-principal" aria-label="Principal">
-      <ul>
-        <li><a href="../../index.html">Inicio</a></li>
-        <li><a href="panel.html">Panel de gestión</a></li>
-        <li><a href="entidad.html">Entidad</a></li>
-        <li><a href="donaciones.html">Listado de donaciones</a></li>
-      </ul>
-    </nav>
+    <p class="marca"><a href="../../index.html"><img src="../../images/logo.svg" width="40" height="40" alt="">Huella Solidaria</a></p>
+    <button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-principal">Menú</button>
+    <nav class="nav-principal" id="menu-principal" aria-label="Principal"><ul><li><a href="../../index.html">Inicio</a></li><li><a href="panel.html">Panel de gestión</a></li><li><a href="entidad.html">Entidad</a></li><li><a href="donantes.html">Donantes</a></li><li><a href="donaciones.html" aria-current="true">Donaciones</a></li></ul></nav>
   </header>
 
   <main id="contenido-principal">
+    <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="../../index.html">Inicio</a></li><li><a href="panel.html">Panel de gestión</a></li><li><a href="donaciones.html">Listado de donaciones</a></li><li aria-current="page">Certificado de donación</li></ol></nav>
     <h1>Certificado de donación</h1>
 
     <div id="avisos" role="status"></div>
@@ -33,14 +31,16 @@
   </main>
 
   <footer class="pie">
-    <ul>
-      <li><a href="aviso-legal.html">Aviso legal</a></li>
-      <li><a href="politica-privacidad.html">Política de privacidad</a></li>
-    </ul>
-    <p>Texto orientativo, revisar con asesoría jurídica.</p>
+    <div class="pie-grid">
+      <div><p class="pie-titulo">Huella Solidaria</p><p>Protección animal en Zaragoza: rescate, cuidados veterinarios y adopción responsable.</p></div>
+      <nav aria-label="Secciones"><p class="pie-titulo">Secciones</p><ul><li><a href="../../index.html">Inicio</a></li><li><a href="panel.html">Panel de gestión</a></li><li><a href="entidad.html">Entidad</a></li></ul></nav>
+      <div><p class="pie-titulo">Información legal</p><ul><li><a href="aviso-legal.html">Aviso legal</a></li><li><a href="politica-privacidad.html">Política de privacidad</a></li></ul></div>
+    </div>
+    <p class="pie-nota">Texto orientativo, revisar con asesoría jurídica. Prototipo con entidad y datos ficticios.</p>
   </footer>
 
   <script type="module" src="../ui/pagina-comun.js"></script>
   <script type="module" src="certificado-pagina.js"></script>
+  <script type="module" src="../ui/navegacion.js"></script>
 </body>
 </html>
